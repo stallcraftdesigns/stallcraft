@@ -208,8 +208,9 @@ export default function Contact() {
                     fontSize="18px"
                     fontWeight="bold"
                   >
-                    Plot No 69, First Floor, Ahinsa Khand 2, <br /> IndiraPuram,
-                    Ghaziabad, <br /> Uttar Pradesh, 201014
+                    Office No. 25, LGF-2, Rajhans Plaza Market, <br />
+                    Ahinsa Khand-1, Indirapuram, Ghaziabad, <br />
+                    Uttar Pradesh, 201014
                   </Typography>
                 </Box>
               </motion.div>
@@ -337,7 +338,7 @@ export default function Contact() {
       {/* Google Map */}
       <Box sx={{ width: "100%", height: "80vh", mt: 5 }}>
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7003.125971887019!2d77.37747651192531!3d28.64285706815394!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cf0014084eaeb%3A0x685690ffd1fe2acc!2sAhinsa%20Khand%202%2C%20Indirapuram%2C%20Ghaziabad%2C%20Uttar%20Pradesh%20201014!5e0!3m2!1sen!2sin!4v1740208665270!5m2!1sen!2sin"
+          src="https://maps.google.com/maps?q=Rajhans%20Plaza%20Market%2C%20Ahinsa%20Khand%201%2C%20Indirapuram%2C%20Ghaziabad%2C%20Uttar%20Pradesh%20201014&hl=en&z=16&output=embed"
           width="100%"
           height="100%"
           loading="lazy"
