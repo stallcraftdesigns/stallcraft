@@ -11,7 +11,7 @@ export default function Closing({ title }) {
   const heading = title || (name ? `${name}, when do the doors open?` : "When do the doors open?");
 
   return (
-    <section className="closing stage is-dark">
+    <section className="closing stage">
       <Loop name="doors" once />
       <div className="wrap">
         <h2>{heading}</h2>

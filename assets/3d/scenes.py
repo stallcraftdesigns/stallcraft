@@ -61,7 +61,7 @@ def scene_fan():
 
 # About: a flight case opens and the stall comes out of it
 def scene_case():
-    world('#ffffff',.1); studio(mat('#131517',.45),30); blk=mat('#24282c',.5,bump=.25,noise=120); al=mat('#c4c8cb',.28,metal=1); foam=mat('#1f2326',1); w=mat(WH,.4); o=mat(OR,.3,coat=.6); warm=mat('#ffb36b',emit=6); ink=mat(INK,.4); bulb=mat('#ffe6bd',emit=14)
+    world('#ffffff',.85); studio(mat('#e9ebec',.6),30); blk=mat(OR,.42,bump=.15,noise=120); al=mat('#c4c8cb',.28,metal=1); foam=mat('#c9ced1',1); w=mat(WH,.4); o=mat(WH,.3,coat=.6); warm=mat('#ffb36b',emit=6); ink=mat(INK,.4); bulb=mat('#ffe6bd',emit=14)
     C=empty((0,0,.45),rot=(0,0,.36)); L,D,H_=7.6,3.8,2.0
     def shell(p,z0,h,flip=0):
         for sx,sy,x,y in ((L,.14,0,-D/2),(L,.14,0,D/2),(.14,D,-L/2,0),(.14,D,L/2,0)): box((sx,sy,h),blk,(x,y,z0),p,origin='b')
@@ -76,11 +76,11 @@ def scene_case():
     text('StallCraft',.85,w,(0,-D/2-.075,.95),(math.pi/2,0,0),C)
     lid=empty((0,D/2,H_),C); LL=empty((0,-D/2,0),lid); shell(LL,.02,.7,1); box((L,D,.12),blk,(0,0,.68),LL); box((L-.3,D-.3,.1),foam,(0,0,.54),LL)
     box((L-.5,.05,.05),warm,(0,-D/2+.15,H_-.1),C); box((L-.5,.05,.05),warm,(0,D/2-.15,H_-.1),C)
-    S=empty((0,0,0),C); G=[]
-    box((6.9,3.0,.2),ink,(0,0,.1),S); 
+    side=mat(OR,.35,coat=.4); S=empty((0,0,0),C); G=[]
+    box((6.9,3.0,.2),mat(WH,.35),(0,0,.1),S); 
     for k in range(18): ball(.07,bulb,(-3.3+k*.388,-1.52,.1),S)
     for i,ch in enumerate('SHOW'):
-        e=empty((-2.45+i*1.56+(.1 if ch=='W' else 0),-.3,.2),S); t=text(ch,2.35,o,(0,-.27,.86),(math.pi/2,0,0),e,.02); b=text(ch,2.35,w,(0,0,.86),(math.pi/2,0,0),e,.25); G.append(e)
+        e=empty((-2.45+i*1.56+(.1 if ch=='W' else 0),-.3,.2),S); t=text(ch,2.35,o,(0,-.27,.86),(math.pi/2,0,0),e,.02); b=text(ch,2.35,side,(0,0,.86),(math.pi/2,0,0),e,.25); G.append(e)
     tr=empty((0,.9,.2),S); 
     def bar(a,b,r=.045):
         a,b=Vector(a),Vector(b); c=cyl(r,(b-a).length,al,(a+b)/2,tr,seg=14,bev=0); c.rotation_euler=(b-a).to_track_quat('Z','Y').to_euler()
@@ -95,7 +95,7 @@ def scene_case():
         h=empty((x,-.1,3.75),tr); cyl(.2,.5,ink,(0,0,-.2),h,r2=.13,bev=.02); cyl(.17,.03,bulb,(0,0,-.46),h,bev=0)
         l=bpy.data.lights.new('l','SPOT'); l.energy=260; l.spot_size=.7; l.color=lin('#ffe0b8')[:3]; l.shadow_soft_size=.1; q=bpy.data.objects.new('l',l); col.objects.link(q); q.parent=h; q.location=(0,0,-.55); hd.append((h,l,x))
     gl=light('POINT',(0,0,0),(0,0,1),0,.8,'#ffc68a'); gl.parent=C; gl.location=(0,-.4,1.6)
-    light('AREA',(-6,-14,9),(0,0,2.5),3000,4); light('AREA',(10,3,7),(0,0,2),1300,3,'#ff8a45'); light('AREA',(-7,8,10),(0,0,3),500,6)
+    light('AREA',(-6,-14,9),(0,0,2.5),1100,5); light('AREA',(10,3,7),(0,0,2),500,3); light('AREA',(-7,8,10),(0,0,3),500,6)
     cam((0,-27,8),(0,0,3.3),47,(-.21,.0))
     def st(t):
         k=ramp(t,.03,.2)*(1-ramp(t,.84,.98)); lid.rotation_euler=(-math.radians(105)*k,0,0)
@@ -186,28 +186,28 @@ def scene_tiles():
 
 # Not found: a searchlight looking for a stall that is not there
 def scene_empty():
-    world('#ffffff',.1); f=studio(mat('#2a2f34',.4),34); o=mat(OR,.6); w=mat(WH,.5); tape=mat(OR,.7); ink=mat('#0c0d0f',.4)
+    world('#ffffff',.8); f=studio(mat('#e4e7e8',.6),34); o=mat(OR,.6); w=mat(WH,.5); tape=mat(OR,.7); ink=mat('#0c0d0f',.4)
     T=empty((0,0,0),rot=(0,0,math.radians(32))); a=3.1
     for r in range(4):
         q=empty((0,0,0),T,(0,0,r*math.pi/2))
         for k in range(6): box((.72,.17,.012),tape,(-a+.5+k*1.03,-a,.008),q,(0,0,random.uniform(-.02,.02)),bev=0)
     c=empty((1.0,-1.0,0),T); box((1.15,1.15,.1),o,(0,0,.05),c,bev=.03); cyl(.42,1.6,o,(0,0,.88),c,r2=.09,bev=.01); cyl(.315,.34,w,(0,0,.85),c,r2=.245,bev=0); cyl(.205,.24,w,(0,0,1.3),c,r2=.155,bev=0)
     s=empty((-1.0,.9,0),T,(0,0,-.4)); cyl(.05,2.3,mat('#c9ccce',.25,metal=1),(0,0,1.15),s); cyl(.42,.06,ink,(0,0,.03),s); box((2.5,.09,1.3),w,(0,-.07,2.35),s,bev=.03); text('Moved?',.55,mat(INK,.4),(0,-.125,2.35),(math.pi/2,0,0),s,.004)
-    sp=light('SPOT',(-2,-3,13),(0,0,0),30000,.25,'#fff1dc',spot_size=math.radians(26),spot_blend=.25); light('AREA',(8,12,8),(0,0,0),160,6,'#ffffff')
+    sp=light('AREA',(-9,-6,9),(0,0,0),1500,1.0)
     cam((0,-23,9),(0,0,1.2),50,(-.21,0))
     def st(t):
-        a=t*tau; aim(sp,(2.6*math.sin(a),1.3*math.sin(2*a),0))
+        a=math.radians(215)+math.radians(65)*math.sin(t*tau); sp.location=(11*math.cos(a),11*math.sin(a),8.5); aim(sp,(0,0,0))
     return st
 
 # Closing: the hall doors open and the show light spills out
 def scene_doors():
-    world('#ffffff',.08); fl=mat('#24282c',.3); studio(fl,60); wall=mat('#23272b',.8,bump=.3,noise=6); fr=mat(WH,.4); dm=mat('#c6cbce',.3,metal=.6); br=mat('#c9ccce',.2,metal=1); W_,HH=3.4,7.0
+    world('#ffffff',.62); fl=mat('#d9dddf',.28); studio(fl,60); wall=mat('#f1f3f3',.7); fr=mat(OR,.4,coat=.3); dm=mat('#ffffff',.35,coat=.4); br=mat('#c9ccce',.2,metal=1); W_,HH=3.4,7.0
     box((60,.8,16),wall,(-30-W_-.3,0,0),origin='b',bev=0); box((60,.8,16),wall,(30+W_+.3,0,0),origin='b',bev=0); box((2*W_+.7,.8,9),wall,(0,0,HH+.3),origin='b',bev=0)
     for x in (-W_-.2,W_+.2): box((.4,1.1,HH+.4),fr,(x,0,0),origin='b')
     box((2*W_+.8,1.1,.4),fr,(0,0,HH),origin='b'); D=[]
     for s in (-1,1):
         h=empty((s*W_,-.3,0)); box((W_-.04,.18,HH-.06),dm,(-s*W_/2,0,.03),h,origin='b'); 
-        for z,hh in ((.5,2.5),(3.5,3.0)): box((W_-.9,.05,hh),mat('#8d959a',.35,metal=.6),(-s*W_/2,-.1,z),h,origin='b',bev=.02)
+        for z,hh in ((.5,2.5),(3.5,3.0)): box((W_-.9,.05,hh),mat('#dfe3e5',.4),(-s*W_/2,-.1,z),h,origin='b',bev=.02)
         box((.09,.12,1.8),br,(-s*(W_-.32),-.24,2.6),h,origin='b',bev=.03); D.append((h,s))
     # inside: a glowing hall with stalls
     glow=mat('#e04a08',emit=.62); box((26,.2,14),glow,(0,17,0),origin='b',bev=0); w=mat(WH,.5); o=mat(OR,.5); lamp=mat('#ffe2bd',emit=14)
@@ -217,29 +217,29 @@ def scene_doors():
     box((1.8,.8,1.1),mat(INK,.4),(1.9,8,0),origin='b'); 
     sun=light('AREA',(0,13,7.5),(0,-8,0),0,5,'#ff7a30'); 
     skin=mat('#8a5a3b',.6); inner=light('AREA',(-1,2,7.6),(0,10,2),900,3,'#ffe2c4')
-    for x,y,c,s in ((-3.6,-4.2,'#121416',1.15),(-2.8,-4.6,'#e8eaeb',1.05),(-.9,-3.4,'#121416',1.12),(-.2,-3.7,OR,1.02),(1.9,-4.4,'#e8eaeb',1.15),(2.7,-4.1,'#121416',1.08),(4.6,-5.6,'#3c4043',1.12)): person(x,y,c,skin,s)
-    light('AREA',(-9,-14,12),(0,0,3),1100,6,WH); light('SPOT',(0,-7,12),(0,0,7.5),500,.4,WH,spot_size=1.0)
+    for x,y,c,s in ((-3.6,-4.2,'#3c4043',1.15),(-2.8,-4.6,'#ffffff',1.05),(-.9,-3.4,'#3c4043',1.12),(-.2,-3.7,OR,1.02),(1.9,-4.4,'#ffffff',1.15),(2.7,-4.1,'#3c4043',1.08),(4.6,-5.6,'#3c4043',1.12)): person(x,y,c,skin,s)
+    light('AREA',(-9,-14,12),(0,0,3),900,7,WH); light('SPOT',(0,-7,12),(0,0,7.5),500,.4,WH,spot_size=1.0)
     cam((0,-30,5.4),(0,0,3.3),50,(-.2,.0))
     def st(t):
         k=ramp(t,.08,.8)
         for h,s in D: h.rotation_euler=(0,0,s*math.radians(112)*k)
-        sun.data.energy=9000*ramp(t,.05,.7)
+        sun.data.energy=6000*ramp(t,.05,.7)
     return st
 
 # Page backgrounds: sculpted relief built from the logo's sweep
 # One service: a lit ring sign, hoisted and turning
 def scene_ring():
-    world('#ffffff',.22); studio(mat('#3c4043',.75),12,-6); w=mat(WH,.4,coat=.3); o=mat(OR,.35,coat=.4); ink=mat(INK,.4); al=mat('#c4c8cb',.25,metal=1); lamp=mat('#ffe3b5',emit=10)
+    world('#ffffff',.85); studio(mat(OR,.75),12,-6); w=mat(WH,.4,coat=.3); o=mat(OR,.35,coat=.4); ink=mat(INK,.4); al=mat('#c4c8cb',.25,metal=1); lamp=mat('#ffe3b5',emit=10)
     C=empty((0,0,2.6),rot=(math.radians(9),math.radians(-5),0)); T=empty((0,0,0),C); R=3.55
     tube(R,1.7,.12,w,(0,0,0),T,160); tube(R+.03,.16,.2,o,(0,0,-.05),T,160); tube(R+.03,.1,.2,ink,(0,0,1.68),T,160); tube(R-.16,.07,.1,lamp,(0,0,.08),T,160); tube(R-.16,.07,.1,lamp,(0,0,1.55),T,160)
     for i,x in enumerate(('Drawn','Built','Installed')): text(x,1.35,ink if i%2==0 else o,(0,0,.86),parent=T,ring=R+.01,mid=i*tau/3,depth=.02) if i<2 else text(x,1.25,o,(0,0,.86),parent=T,ring=R+.01,mid=i*tau/3,depth=.02)
-    I=empty((0,0,-1.15),C); tube(1.9,.75,.1,o,(0,0,0),I,120); tube(1.76,.06,.09,lamp,(0,0,.05),I,120)
-    for k in range(6): text('StallCraft',.42,w,(0,0,.38),parent=I,ring=1.905,mid=k*tau/6,depth=.01)
+    I=empty((0,0,-1.15),C); tube(1.9,.75,.1,w,(0,0,0),I,120); tube(1.76,.06,.09,lamp,(0,0,.05),I,120)
+    for k in range(6): text('StallCraft',.42,ink,(0,0,.38),parent=I,ring=1.905,mid=k*tau/6,depth=.01)
     H=empty((0,0,7.2),C); 
     for k in range(4):
         a=k*tau/4+.4; p=Vector((math.cos(a)*(R-.1),math.sin(a)*(R-.1),1.7)); d=Vector((0,0,8))-p; c=cyl(.022,d.length,al,(p+Vector((0,0,8)))/2,C,seg=10,bev=0); c.rotation_euler=d.to_track_quat('Z','Y').to_euler()
         p=Vector((math.cos(a)*1.8,math.sin(a)*1.8,-.4)); d=Vector((0,0,8))-p; c=cyl(.016,d.length,al,(p+Vector((0,0,8)))/2,C,seg=10,bev=0); c.rotation_euler=d.to_track_quat('Z','Y').to_euler()
-    light('AREA',(-10,-12,9),(0,0,3),1900,4); light('AREA',(9,-8,1),(0,0,3),450,5,'#ffb27d'); light('AREA',(0,0,12),(0,0,3),500,3)
+    light('AREA',(-10,-12,9),(0,0,3),1300,4); light('AREA',(9,-8,1),(0,0,3),250,5); light('AREA',(0,0,12),(0,0,3),500,3)
     cam((0,-24,-.6),(0,0,3.1),50,(-.21,0))
     def st(t): T.rotation_euler=(0,0,-math.pi/2-t*tau); I.rotation_euler=(0,0,t*tau/3)
     return st

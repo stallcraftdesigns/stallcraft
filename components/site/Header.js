@@ -45,7 +45,7 @@ export default function Header() {
           ))}
           <a className="nav__phone" href={site.phones[0].href}>{site.phones[0].label}</a>
         </nav>
-        <Link href="/contact" className="btn btn--ink header__cta">Get a quote</Link>
+        <Link href="/contact" className="btn btn--orange header__cta">Get a quote</Link>
         <button ref={toggle} type="button" className="menu" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
           {open ? "Close" : "Menu"}
         </button>

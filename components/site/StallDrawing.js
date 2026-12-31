@@ -45,8 +45,8 @@ export default function StallDrawing({ type, width, depth }) {
     <svg viewBox="0 58 400 268" role="img" aria-label={`Drawing of a ${width} by ${depth} metre ${type.name.toLowerCase()} with ${count} open ${count === 1 ? "side" : "sides"}, carrying the name ${text}`}>
       {/* the largest plot on the sliders, so every size reads against it */}
       <polygon points="200,113 385,215 200,317 15,215" fill="#eceeef" />
-      <polygon points={pts([0, 0], [width, 0], [width, depth], [0, depth])} fill="#3c4043" />
-      <g stroke="#565c60">{metres.map((line) => <polyline key={line} points={line} />)}</g>
+      <polygon points={pts([0, 0], [width, 0], [width, depth], [0, depth])} fill="#6b7276" />
+      <g stroke="#838a8e">{metres.map((line) => <polyline key={line} points={line} />)}</g>
       <g stroke={brand.color} strokeWidth="4" strokeLinecap="round">
         {open("back") && <polyline points={pts([0, 0], [width, 0])} />}
         {open("left") && <polyline points={pts([0, 0], [0, depth])} />}

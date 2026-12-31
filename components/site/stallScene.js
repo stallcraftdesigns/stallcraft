@@ -84,7 +84,7 @@ export async function createStall(holder) {
   const white = paint(0xffffff);
   const orange = paint(ORANGE, { side: THREE.DoubleSide });
   const ink = paint(INK);
-  const carpet = paint(0x3c4043, { roughness: 1 });
+  const carpet = paint(0x7b8286, { roughness: 1 });
   const lamp = paint(0xffffff, { emissive: 0xffe2b8, emissiveIntensity: 0 });
 
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: 0.2 }));
@@ -113,7 +113,7 @@ export async function createStall(holder) {
   const edge = box(9.1, 0.1, 6.1, orange, 0, 0, 0);
   const columns = [[-2.7, 1.9], [0.1, 1.9], [-2.7, -0.9], [0.1, -0.9]].flatMap(([x, z]) => {
     const column = box(0.5, 2.9, 0.5, white, x, 0.14, z);
-    const niche = box(0.34, 2.3, 0.02, ink, x, 0.4, z + 0.255);
+    const niche = box(0.34, 2.3, 0.02, orange, x, 0.4, z + 0.255);
     return [column, niche];
   });
   const backWall = box(8.6, 3.1, 0.2, white, 0, 0.14, -2.8);
@@ -151,7 +151,7 @@ export async function createStall(holder) {
   const shelves = [];
   for (let col = 0; col < 3; col += 1) {
     for (let row = 0; row < 3; row += 1) {
-      const niche = box(0.72, 0.62, 0.05, (col + row) % 2 ? ink : orange, -3.4 + col * 0.95, 0.55 + row * 0.85, -2.68);
+      const niche = box(0.72, 0.62, 0.05, (col + row) % 2 ? carpet : orange, -3.4 + col * 0.95, 0.55 + row * 0.85, -2.68);
       const shelfLamp = box(0.72, 0.03, 0.2, lamp, -3.4 + col * 0.95, 1.17 + row * 0.85, -2.6);
       shelves.push(niche, shelfLamp);
     }

@@ -26,3 +26,5 @@ The page backgrounds are 3D relief renders of the logo's sweep (`public/brand/re
 **Accessibility.** A still image shows first and stays for people who prefer reduced motion or save data. Every loop has a pause button.
 
 **Client names.** Until a visitor types a name, the drawings show McCormick, whose stall is in the photo on the home page. Other client names are not used because we have no confirmed source for them in the code.
+
+**Colour.** An earlier version used black bands and night lighting. The owner found them heavy, so large areas are now white, light grey or orange, and ink is kept for text and thin lines.

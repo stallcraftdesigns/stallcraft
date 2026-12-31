@@ -42,12 +42,12 @@ export function createCrowd(canvas, { still, focus }) {
     poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], top, line);
   }
 
-  const dull = ["#2b3136", "#15191c", "#1e2327"];
-  const line = "#3a4248";
+  const dull = ["#ffffff", "#cfd5d8", "#e6e9eb"];
+  const line = "#bcc4c8";
   function neighbour({ x, y, kind, tall }) {
     const [a, b, c, d] = [x - HALF, y - HALF, x + HALF, y + HALF];
     ctx.lineWidth = 1;
-    poly([[a, b, 0], [c, b, 0], [c, d, 0], [a, d, 0]], "#14181b", line);
+    poly([[a, b, 0], [c, b, 0], [c, d, 0], [a, d, 0]], "#d6dbdd", line);
     if (kind === 0) { // shell scheme: two walls, a header and a table
       block(a, b, c, b + 0.12, 0, tall, dull, line);
       block(a, b, a + 0.12, d, 0, tall, dull, line);
@@ -107,7 +107,7 @@ export function createCrowd(canvas, { still, focus }) {
     ctx.fillRect(-u * 13, -u * 13, u * 26, u * 26);
     ctx.restore();
 
-    block(-OWN, -OWN, OWN, OWN, 0, 0.22 * step(0, 0.15), ["#3c4043", tint[1], tint[2]]);
+    block(-OWN, -OWN, OWN, OWN, 0, 0.22 * step(0, 0.15), ["#5b6165", tint[1], tint[2]]);
     if (wall > 0.05) {
       block(-OWN, -OWN, OWN, -OWN + 0.25, 0.22, wall, white);
       block(-OWN, -OWN, -OWN + 0.25, OWN, 0.22, wall, tint);
@@ -186,11 +186,11 @@ export function createCrowd(canvas, { still, focus }) {
   function visitor(p) {
     const h = 0.95 * u, w = 0.3 * u;
     const x = px(p.x, p.y), y = py(p.x, p.y, p.inside ? 0.22 : 0) + (p.walking ? Math.abs(Math.sin(p.beat)) * -0.05 * u : 0);
-    ctx.fillStyle = "rgb(0 0 0 / 0.35)";
+    ctx.fillStyle = "rgb(7 8 10 / 0.16)";
     ctx.beginPath(); ctx.ellipse(x, y, w * 0.8, w * 0.4, 0, 0, 7); ctx.fill();
-    ctx.fillStyle = p.won > 0.5 ? p.coat : "#646c72";
+    ctx.fillStyle = p.won > 0.5 ? p.coat : "#a3acb1";
     ctx.beginPath(); ctx.roundRect(x - w / 2, y - h * 0.72, w, h * 0.72, w / 2); ctx.fill();
-    ctx.fillStyle = p.won > 0.5 ? p.skin : "#858d93";
+    ctx.fillStyle = p.won > 0.5 ? p.skin : "#bcc3c7";
     ctx.beginPath(); ctx.arc(x, y - h * 0.86, w * 0.42, 0, 7); ctx.fill();
   }
 
@@ -274,7 +274,7 @@ export function createCrowd(canvas, { still, focus }) {
       return {
         from, to, lane, goal: null, inside: false, tired: 0, won: 0, stay: 0, beat: rand() * 6, speed: 1.6 + rand() * 1.1, walking: true,
         x: (from[0] + (to[0] - from[0]) * t) * PITCH + lane[0], y: (from[1] + (to[1] - from[1]) * t) * PITCH + lane[1],
-        coat: pick(["#ffffff", "#ffffff", "#c9d0d4", "#8fa0ad", "#e9d9c4"]), skin: pick(["#e3b48f", "#b77d55", "#8a5a3b", "#d29b72"]),
+        coat: pick(["#3c4043", "#5d6f7c", "#2f5f8f", "#a0522d", "#6f7a50"]), skin: pick(["#e3b48f", "#b77d55", "#8a5a3b", "#d29b72"]),
       };
     });
     if (still) for (let i = 0; i < 500; i += 1) advance(0.05);
