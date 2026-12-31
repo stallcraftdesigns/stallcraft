@@ -8,6 +8,7 @@ import { Box } from "@mui/material";
 import { useMediaQuery } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
 import theme from "../theme"; // Import the theme
+import Providers from "../providers";
 
 // Load the Syne font
 const syneFont = Syne({
@@ -24,6 +25,7 @@ export default function Layout({ children }) {
   const hideHeaderFooter = pathname === "/admin/login" || pathname === "/admin/logout";
 
   return (
+    <Providers>
     <ThemeProvider theme={theme}>
       <Box
         className={syneFont.variable}
@@ -53,5 +55,6 @@ export default function Layout({ children }) {
         )}
       </Box>
     </ThemeProvider>
+    </Providers>
   );
 }

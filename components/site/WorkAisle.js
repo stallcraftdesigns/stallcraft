@@ -1,0 +1,40 @@
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { workTypes } from "@/lib/site";
+
+export default function WorkAisle({ work }) {
+  const track = useRef(null);
+  if (!work.length) return null;
+
+  const walk = (direction) => {
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.current.scrollBy({ left: direction * track.current.clientWidth * 0.7, behavior: smooth ? "smooth" : "auto" });
+  };
+
+  return (
+    <section className="section aisle" aria-labelledby="work-title">
+      <div className="wrap aisle__head">
+        <h2 id="work-title">Walk the aisle</h2>
+        <div className="actions">
+          <button type="button" className="btn btn--line" onClick={() => walk(-1)}>Back</button>
+          <button type="button" className="btn btn--line" onClick={() => walk(1)}>Next</button>
+        </div>
+      </div>
+      <ul ref={track} className="aisle__track" tabIndex={0} aria-label="Recent stalls">
+        {work.map((item) => (
+          <li key={item.id}>
+            <Link href={`/portfolio?view=${item.id}`}>
+              <Image src={item.image} alt="" width={900} height={600} sizes="(min-width: 900px) 46vw, 84vw" />
+              <strong>{item.title || "Exhibition stall"}</strong>
+              <span>{workTypes[item.type] || workTypes.other}</span>
+            </Link>
+          </li>
+        ))}
+        <li className="aisle__end"><Link href="/portfolio">See all our work</Link></li>
+      </ul>
+    </section>
+  );
+}

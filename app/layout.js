@@ -1,40 +1,21 @@
-import { Syne } from "next/font/google";
-import Providers from "./providers";
-import "./theme.js";
-import Preloader from "./Preloader";
-import CookieBanner from "./CookieConsent";
-import ScrollToTop from "./ScrollToTop";
+import { site } from "@/lib/site";
 
 export const metadata = {
-  title: "StallCraft Designs",
-  description: "Experience the art of Exhibition",
-  icon: "/favicon.ico"
+  metadataBase: new URL(site.url),
+  title: {
+    default: "StallCraft Designs | Exhibition stall design and fabrication",
+    template: "%s | StallCraft Designs",
+  },
+  description:
+    "StallCraft Designs plans, fabricates and installs custom exhibition stalls, country pavilions and mezzanine stands in India and worldwide.",
+  openGraph: { siteName: site.name, type: "website", images: ["/brand/stall-mccormick.jpg"] },
+  icons: { icon: "/favicon.ico" },
 };
-
-// Load the Syne font
-const syneFont = Syne({
-  subsets: ["latin"],
-  variable: "--font-syne",
-  weight: ["400", "500", "600", "700", "800"],
-});
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="541x461"/>
-      </head>
-      <body
-        className={syneFont.variable}
-        style={{ fontFamily: "var(--font-syne)" }}
-      >
-        <Providers>
-          <Preloader />
-          {children}
-          <CookieBanner/>
-          <ScrollToTop/>
-        </Providers>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

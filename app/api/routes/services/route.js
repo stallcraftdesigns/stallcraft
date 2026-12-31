@@ -57,7 +57,7 @@ export async function POST(req) {
         }
 
         // Upload image to Firebase Storage
-        const imageUrl = await UploadImage(image, 600, 400);
+        const imageUrl = await UploadImage(image, 1500, 1000);
 
         // Save service in DB
         const newService = await ServiceService.addService({ name, image: imageUrl, status, shortDescription, longDescription });

@@ -339,7 +339,7 @@ export default function PortfolioPage() {
             </Select>
           </FormControl>
            <Typography mt={1} mb={1} color="green">
-              Image should be 600x400 pixels...
+              Image should be 1500x1000 pixels...
             </Typography>
           {/* Image Preview */}
           {preview && (
