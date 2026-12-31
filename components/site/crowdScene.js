@@ -112,7 +112,7 @@ export function createCrowd(canvas, { still, focus }) {
       block(-OWN, -OWN, OWN, -OWN + 0.25, 0.22, wall, white);
       block(-OWN, -OWN, -OWN + 0.25, OWN, 0.22, wall, tint);
       if (step(0.35, 0.6) > 0.95) {
-        wallText(0.1, -OWN + 0.25, 2.2, 1, 1.5, "#07080a", 6.2);
+        wallText(-1, -OWN + 0.25, 2.2, 1, 1.4, "#07080a", 4.4);
         poly([[-3.2, -OWN + 0.25, 1.05], [3.4, -OWN + 0.25, 1.05], [3.4, -OWN + 0.25, 1.2], [-3.2, -OWN + 0.25, 1.2]], c);
         wallText(-OWN + 0.25, 0, 2, -1, 1.3, textOn(c), 6);
       }
@@ -135,8 +135,8 @@ export function createCrowd(canvas, { still, focus }) {
         outline.push([0, 1].map((k) => m ** 3 * p0[k] + 3 * m * m * t * p1[k] + 3 * m * t * t * p2[k] + t ** 3 * p3[k]));
       }
     };
-    curve([3.5, 0.2], [3.7, 3.4], [2, 5.4], [-2.6, 5.9]);
-    curve([-2.6, 5.4], [0.4, 4.9], [1.4, 3], [1.5, 0.2]);
+    curve([3.5, 0.2], [3.7, 2.9], [2.8, 4.3], [0, 4.6]);
+    curve([0, 4.2], [1.4, 3.8], [1.5, 2.6], [1.5, 0.2]);
     for (let i = 0; i <= 8; i += 1) {
       const x = OWN - 0.45 + i * 0.05;
       poly(outline.map(([y, z]) => [x, y, 0.22 + (z - 0.2) * grow]), i === 8 ? "#ffffff" : sheen(brand.color, -0.15));
@@ -152,7 +152,7 @@ export function createCrowd(canvas, { still, focus }) {
     if (drop < 0.02) return;
     const R = 1.75, H = 1.15;
     const A = Math.SQRT2 * R * u, B = A / 2, tall = H * u * LIFT;
-    const cx = px(-0.7, -0.7), top = py(-0.7, -0.7, 5.6 + (1 - drop) * 9) - tall;
+    const cx = px(-0.7, -0.7), top = py(-0.7, -0.7, 8.2 + (1 - drop) * 9) - tall;
     ctx.globalAlpha = drop;
     ctx.strokeStyle = "#8b9399";
     ctx.beginPath();

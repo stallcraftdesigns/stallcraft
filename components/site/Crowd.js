@@ -14,7 +14,7 @@ export default function Crowd() {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     scene.current = createCrowd(canvas.current, {
       still,
-      focus: (width) => (width < 900 ? { x: 0.5, y: 0.66, unit: Math.max(15, width / 24) } : { x: 0.68, y: 0.56, unit: Math.min(38, width / 46) }),
+      focus: (width) => (width < 900 ? { x: 0.5, y: 0.81, unit: Math.max(15, width / 24) } : { x: 0.68, y: 0.56, unit: Math.min(38, width / 46) }),
     });
     const observer = new IntersectionObserver(([entry]) => (entry.isIntersecting ? scene.current.play() : scene.current.pause()), { threshold: 0.15 });
     observer.observe(canvas.current);

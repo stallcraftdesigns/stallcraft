@@ -11,7 +11,7 @@ export const metadata = { title: "About", description: "StallCraft Designs is an
 export default async function AboutPage() {
   return (
     <>
-      <PageHead title="We build the stall. You run the show.">
+      <PageHead title="We build the stall. You run the show." art="buildup" tone="ink">
         StallCraft Designs is an exhibition stall design and fabrication company based in Indirapuram, Ghaziabad.
       </PageHead>
       <section className="wrap about">

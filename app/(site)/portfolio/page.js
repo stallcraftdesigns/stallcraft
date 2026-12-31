@@ -9,7 +9,7 @@ export const metadata = { title: "Our work", description: "Exhibition stalls, me
 export default async function PortfolioPage() {
   return (
     <>
-      <PageHead title="Our work">Stalls we have designed, built and handed over. Open any photo for a closer look.</PageHead>
+      <PageHead title="Our work" art="street" tone="hall">Stalls we have designed, built and handed over. Open any photo for a closer look.</PageHead>
       <div className="wrap section--flush"><Gallery work={await getWork()} /></div>
       <Closing title="Want yours on this page?" />
     </>
