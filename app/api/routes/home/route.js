@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import HomeService from "../../services/homeServices";
+import { errorResponse, withAdmin } from "../../utils/http";
 import consoleManager from "../../utils/consoleManager";
 import { UploadImage } from "../../controller/imageController";
 
 // Get all home content (GET)
-export async function GET(req) {
+export const GET = withAdmin(async (req) => {
     try {
         // Extract query parameters
         const { searchParams } = new URL(req.url);
@@ -32,20 +33,12 @@ export async function GET(req) {
             { status: 200 }
         );
     } catch (error) {
-        consoleManager.error("❌ Error in GET /api/home:", error);
-        return NextResponse.json(
-            {
-                statusCode: 500,
-                errorCode: "INTERNAL_ERROR",
-                errorMessage: error.message || "Internal Server Error",
-            },
-            { status: 500 }
-        );
+        return errorResponse("GET /home", error);
     }
-}
+});
 
 // Add a new home content entry (POST)
-export async function POST(req) {
+export const POST = withAdmin(async (req) => {
     try {
         const formData = await req.formData();
         const title = formData.get("title");
@@ -84,14 +77,6 @@ export async function POST(req) {
             { status: 201 }
         );
     } catch (error) {
-        consoleManager.error("❌ Error in POST /api/home:", error);
-        return NextResponse.json(
-            {
-                statusCode: 500,
-                errorCode: "INTERNAL_ERROR",
-                errorMessage: error.message || "Internal Server Error",
-            },
-            { status: 500 }
-        );
+        return errorResponse("POST /home", error);
     }
-}
+});

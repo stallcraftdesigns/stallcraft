@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import BrandsService from "../../services/brandServices";
+import { errorResponse, withAdmin } from "../../utils/http";
 import consoleManager from "../../utils/consoleManager";
 import { UploadImage } from "../../controller/imageController";
 
 // Get all brands (GET)
-export async function GET(req) {
+export const GET = withAdmin(async (req) => {
     try {
         // Extract query parameters
         const { searchParams } = new URL(req.url);
@@ -30,17 +31,12 @@ export async function GET(req) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in GET /api/brands:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("GET /brands", error);
     }
-}
+});
 
 // Add a new brand (POST)
-export async function POST(req) {
+export const POST = withAdmin(async (req) => {
     try {
         const formData = await req.formData();
         const title = formData.get("title");
@@ -70,11 +66,6 @@ export async function POST(req) {
         }, { status: 201 });
 
     } catch (error) {
-        consoleManager.error("Error in POST /api/brands:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("POST /brands", error);
     }
-}
+});

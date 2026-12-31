@@ -1,63 +1,39 @@
 import { NextResponse } from "next/server";
-import AuthService from "../../services/authServices";
-import consoleManager from "../../utils/consoleManager";
+import { createSession, sessionCookie } from "@/lib/session";
+import { checkLogin } from "../../services/authServices";
+import { clearLimit, limit } from "../../services/rateLimitServices";
+import { errorResponse, readJson } from "../../utils/http";
+import { RequestError, text } from "../../utils/validate";
 
+const done = (message) => NextResponse.json({ statusCode: 200, message, data: null, errorCode: "NO", errorMessage: "" });
+
+// Log in (POST)
 export async function POST(req) {
     try {
-        const body = await req.json();
-        const { email, password } = body;
-
-        // Validate input
-        if (!email || !password) {
-            return NextResponse.json({
-                statusCode: 400,
-                errorCode: "INVALID_INPUT",
-                errorMessage: "Email and password are required.",
-            }, { status: 400 });
+        const body = await readJson(req);
+        const email = text(body.email, "Email", { max: 200 });
+        if (typeof body.password !== "string" || !body.password || body.password.length > 1000) {
+            throw new RequestError("Password is required.");
         }
 
-        // Authenticate user
-        const user = await AuthService.loginUser(email, password);
-        consoleManager.log("✅ User logged in:", user.uid);
+        await limit(req, "login", { max: 10, minutes: 15 });
+        const uid = await checkLogin(email, body.password);
+        if (!uid) throw new RequestError("Wrong email or password.", 401, "AUTH_FAILED");
+        await clearLimit(req, "login");
 
-        // Create response
-        const response = NextResponse.json({
-            statusCode: 201,
-            message: "User logged in successfully",
-            data: user,
-            errorCode: "NO",
-            errorMessage: "",
-        }, { status: 200 });
-
-        // Secure Cookie Settings
-        const cookieOptions = {
-            path: "/",
-            secure: process.env.NODE_ENV === "production",
-            httpOnly: true,
-            sameSite: "strict",
-            maxAge: 86400, // 1 day
-        };
-
-        // Set authentication token cookie
-        response.headers.append("Set-Cookie", `authToken=${user.token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=86400`);
-        response.headers.append("Set-Cookie", `isAuth=true; Path=/; Secure; SameSite=Strict; Max-Age=86400`);
-
+        const response = done("Logged in");
+        response.cookies.set(sessionCookie(await createSession(uid)));
+        response.cookies.delete("isAuth"); // left over from the previous login system
         return response;
     } catch (error) {
-        consoleManager.error("❌ Error in POST /api/auth/login:", error.message);
-
-        let statusCode = 401;
-        let errorMessage = "Invalid email or password.";
-        if (error.message.includes("User not found")) {
-            errorMessage = "User not found. Please check your email.";
-        } else if (error.message.includes("Incorrect password")) {
-            errorMessage = "Incorrect password. Please try again.";
-        }
-
-        return NextResponse.json({
-            statusCode,
-            errorCode: "AUTH_FAILED",
-            errorMessage,
-        }, { status: statusCode });
+        return errorResponse("POST /auth", error);
     }
+}
+
+// Log out (DELETE)
+export async function DELETE() {
+    const response = done("Logged out");
+    response.cookies.set(sessionCookie(""));
+    response.cookies.delete("isAuth");
+    return response;
 }

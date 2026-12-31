@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import ServiceService from "../../../services/serviceServices";
+import { errorResponse, withAdmin } from "../../../utils/http";
 import consoleManager from "../../../utils/consoleManager";
 import { ReplaceImage } from "../../../controller/imageController";
 
 // Get a single service by ID (GET)
-export async function GET(req, { params }) {
+export const GET = withAdmin(async (req, { params }) => {
     try {
         const { id } = await params;
         const service = await ServiceService.getServiceById(id);
@@ -26,17 +27,12 @@ export async function GET(req, { params }) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in GET /api/services/[id]:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("GET /services/[id]", error);
     }
-}
+});
 
 // Update a service by ID (PUT)
-export async function PUT(req, { params }) {
+export const PUT = withAdmin(async (req, { params }) => {
     try {
         const { id } = await params;
         const formData = await req.formData();
@@ -66,7 +62,7 @@ export async function PUT(req, { params }) {
 
         if (image) {
             if (!existingService.image) {
-                console.warn("No old image URL found for replacement.");
+                consoleManager.warn("No old image URL found for replacement.");
             }
             const imageUrl = await ReplaceImage(image, existingService.image, 2400, 1600);
             updateData.image = imageUrl;
@@ -85,17 +81,12 @@ export async function PUT(req, { params }) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in PUT /api/services/[id]:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("PUT /services/[id]", error);
     }
-}
+});
 
 // Delete a service by ID (DELETE)
-export async function DELETE(req, { params }) {
+export const DELETE = withAdmin(async (req, { params }) => {
     try {
         const { id } = await params;
         if (!id) throw new Error("Service ID is required");
@@ -123,11 +114,6 @@ export async function DELETE(req, { params }) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in DELETE /api/services/[id]:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("DELETE /services/[id]", error);
     }
-}
+});

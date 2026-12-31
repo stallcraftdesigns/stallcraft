@@ -17,6 +17,11 @@ export async function api(path, { method = "GET", json, form } = {}) {
     throw new Error("Can't reach the server. Check your connection and try again.");
   }
 
+  // Never redirect from here: a background refresh would throw away a half-filled form.
+  if (response.status === 401 && path !== "auth") {
+    throw new Error("Your login has expired. Open the admin in a new tab, log in, then try again here.");
+  }
+
   const body = await response.json().catch(() => null);
   if (!response.ok || !body) throw new Error(body?.errorMessage || GENERIC);
   return body.data;

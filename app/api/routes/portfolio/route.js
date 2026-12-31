@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { UploadImage } from "../../controller/imageController";
 import PortfolioService from "../../services/portfolioServices";
+import { errorResponse, withAdmin } from "../../utils/http";
 import consoleManager from "../../utils/consoleManager";
 
 // Get all portfolios (GET)
-export async function GET(req) {
+export const GET = withAdmin(async (req) => {
     try {
         // Extract query parameters
         const { searchParams } = new URL(req.url);
@@ -35,17 +36,12 @@ export async function GET(req) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("❌ Error in GET /api/portfolio:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("GET /portfolio", error);
     }
-}
+});
 
 // Add a new portfolio (POST)
-export async function POST(req) {
+export const POST = withAdmin(async (req) => {
     try {
         const formData = await req.formData();
         const title = formData.get("title");
@@ -84,11 +80,6 @@ export async function POST(req) {
         }, { status: 201 });
 
     } catch (error) {
-        consoleManager.error("❌ Error in POST /api/portfolio:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("POST /portfolio", error);
     }
-}
+});

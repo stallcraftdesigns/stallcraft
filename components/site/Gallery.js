@@ -26,6 +26,7 @@ export default function Gallery({ work }) {
   }, [work]);
 
   useEffect(() => {
+    if (!dialog.current) return; // nothing to show in an empty gallery
     if (current && !dialog.current.open) dialog.current.showModal();
     if (!current && dialog.current.open) dialog.current.close();
   }, [current]);
