@@ -44,6 +44,7 @@ stallcraft/
 ├── app/api/               # API routes and Firestore services
 ├── components/site/       # Public site components, styles and 3D scene
 ├── assets/3d/             # Blender scripts for the page scenes and backgrounds
+├── assets/cursors/        # Script that draws the mouse cursors (output in public/cursors)
 ├── lib/                   # Site details and server-side content loading
 ├── public/brand/          # Logo, photos and relief backgrounds
 ├── public/loops/          # Rendered 3D scenes (video and still)
