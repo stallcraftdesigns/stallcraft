@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { nav, site } from "@/lib/site";
+import { nav } from "@/lib/site";
+import { Office, ReachLinks, SocialLinks } from "./ContactLinks";
 
 export default function Footer() {
   return (
@@ -16,16 +17,13 @@ export default function Footer() {
         </nav>
         <div>
           <h2>Talk to us</h2>
-          {site.phones.map((phone) => <a key={phone.href} href={phone.href}>{phone.label}</a>)}
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+          <ReachLinks />
+          <SocialLinks />
         </div>
-        <address>
+        <div>
           <h2>Office</h2>
-          {site.address.map((line) => <span key={line}>{line}</span>)}
-        </address>
+          <Office />
+        </div>
       </div>
       <div className="wrap footer__legal">
         <span>© {new Date().getFullYear()} StallCraft Designs</span>

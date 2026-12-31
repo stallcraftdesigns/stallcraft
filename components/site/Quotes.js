@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import IconButton from "./IconButton";
 
 export default function Quotes({ quotes }) {
   const [active, setActive] = useState(0);
@@ -20,8 +22,8 @@ export default function Quotes({ quotes }) {
       </div>
       {quotes.length > 1 && (
         <div className="actions">
-          <button type="button" className="btn btn--line" onClick={() => move(-1)}>Previous</button>
-          <button type="button" className="btn btn--line" onClick={() => move(1)}>Next</button>
+          <IconButton icon={ChevronLeft} label="Previous" className="icon-btn--back" onClick={() => move(-1)} />
+          <IconButton icon={ChevronRight} label="Next" onClick={() => move(1)} />
           <span>{active + 1} of {quotes.length}</span>
         </div>
       )}

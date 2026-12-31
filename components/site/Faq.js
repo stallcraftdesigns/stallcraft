@@ -1,3 +1,5 @@
+import { Plus } from "lucide-react";
+
 const questions = [
   { q: "What do you need from me to start?", a: "Your stall size, which sides are open, the show name and dates, and your logo files. The organiser's exhibitor manual helps too, because it sets the height and electrical limits." },
   { q: "How early should I get in touch?", a: "As soon as your plot is confirmed. Design, approvals and fabrication all have to finish before the hall opens for build-up, so an early start leaves more room for changes." },
@@ -13,7 +15,7 @@ export default function Faq() {
       <div>
         {questions.map((item) => (
           <details key={item.q}>
-            <summary>{item.q}</summary>
+            <summary>{item.q}<Plus aria-hidden="true" /></summary>
             <p>{item.a}</p>
           </details>
         ))}

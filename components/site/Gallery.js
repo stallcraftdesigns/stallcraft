@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { workTypes } from "@/lib/site";
+import IconButton from "./IconButton";
 import { Flip, gsap, useGSAP } from "./gsap";
 
 export default function Gallery({ work }) {
@@ -85,12 +87,12 @@ export default function Gallery({ work }) {
       >
         {current && (
           <div className="viewer__body">
-            <Image key={current.id} src={current.image} alt={current.title || "Exhibition stall"} width={1500} height={1000} sizes="92vw" />
+            <Image key={current.id} src={current.image} alt={current.title || "Exhibition stall"} width={1500} height={1000} quality={90} sizes="92vw" />
             <div className="viewer__bar">
               <p><strong>{current.title}</strong> <span>{workTypes[current.type] || workTypes.other}</span></p>
-              <button type="button" className="btn btn--line" onClick={() => move(-1)}>Previous</button>
-              <button type="button" className="btn btn--line" onClick={() => move(1)}>Next</button>
-              <button type="button" className="btn btn--orange" onClick={() => dialog.current.close()}>Close</button>
+              <IconButton icon={ChevronLeft} label="Previous" className="icon-btn--back" onClick={() => move(-1)} />
+              <IconButton icon={ChevronRight} label="Next" onClick={() => move(1)} />
+              <IconButton icon={X} label="Close" className="icon-btn--orange" onClick={() => dialog.current.close()} />
             </div>
           </div>
         )}

@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Pause, Play } from "lucide-react";
+import IconButton from "./IconButton";
 
 const HOLD_MS = 6500;
 const fallback = [{ id: "own", title: "McCormick and Bajoria Foods stall built by StallCraft Designs", image: "/brand/stall-mccormick.jpg" }];
@@ -35,7 +37,9 @@ export default function Hero({ slides }) {
             className={index === active ? "is-active" : ""}
             fill
             priority={index === 0}
-            sizes="(min-width: 900px) 70vw, 100vw"
+            quality={90}
+            // The photo is cropped to a tall frame, so it is drawn wider than the frame itself.
+            sizes="(min-width: 900px) max(75vw, 1820px), 180vw"
           />
         ))}
       </div>
@@ -62,7 +66,7 @@ export default function Hero({ slides }) {
       </div>
       {several && (
         <div className="hero__controls">
-          <button type="button" onClick={() => setPlaying(!playing)}>{playing ? "Pause" : "Play"}</button>
+          <IconButton icon={playing ? Pause : Play} label={playing ? "Pause" : "Play"} onClick={() => setPlaying(!playing)} />
           {items.map((slide, index) => (
             <button key={slide.id} type="button" className="dot" aria-label={`Show photo ${index + 1}`} aria-current={index === active} onClick={() => { setActive(index); setPlaying(false); }} />
           ))}
