@@ -27,6 +27,7 @@ export default function Footer() {
       </div>
       <div className="wrap footer__legal">
         <span>© {new Date().getFullYear()} StallCraft Designs</span>
+        <span className="footer__credit">Developed by <a href="https://startupzila.com" target="_blank" rel="noopener noreferrer">Startupzila.com</a></span>
         <Link href="/privacy-policy">Privacy policy</Link>
         <Link href="/terms-and-conditions">Terms and conditions</Link>
       </div>

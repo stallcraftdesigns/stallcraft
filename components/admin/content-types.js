@@ -25,7 +25,7 @@ export const CONTENT_TYPES = {
     href: "/admin/portfolio",
     name: (item) => item.title,
     emptyText: "Add photos of finished stands. Visitors can filter them by type.",
-    image: { width: 1500, height: 1000 },
+    image: { width: 2400, height: 1600 },
     fields: [
       { name: "title", label: "Title", required: true },
       {
@@ -55,7 +55,7 @@ export const CONTENT_TYPES = {
     name: (item) => item.title || item.name,
     detail: "shortDescription",
     emptyText: "Each service gets its own page on the website.",
-    image: { width: 1500, height: 1000 },
+    image: { width: 2400, height: 1600 },
     fields: [
       { name: "name", label: "Name", required: true },
       { name: "shortDescription", label: "Short description", hint: "One or two lines, shown in lists.", keepsOldValue: true },

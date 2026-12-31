@@ -69,7 +69,7 @@ export default function Gallery({ work }) {
         {shown.map((item) => (
           <li key={item.id} data-flip-id={item.id}>
             <button type="button" onClick={() => setOpenId(item.id)}>
-              <Image src={item.image} alt="" width={900} height={600} sizes="(min-width: 900px) 50vw, 100vw" />
+              <Image src={item.image} alt="" width={900} height={600} quality={90} sizes="(min-width: 900px) 33vw, 100vw" />
               <strong>{item.title || "Exhibition stall"}</strong>
               <span>{workTypes[item.type] || workTypes.other}</span>
             </button>

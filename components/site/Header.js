@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Phone, X } from "lucide-react";
 import { nav, site } from "@/lib/site";
+import { SocialLinks } from "./ContactLinks";
 
 export default function Header() {
   const pathname = usePathname();
@@ -44,6 +45,7 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
+          <SocialLinks />
           <a className="nav__phone with-icon" href={site.phones[0].href}><Phone aria-hidden="true" />{site.phones[0].label}</a>
         </nav>
         <Link href="/contact" className="btn btn--orange header__cta">Get a quote</Link>

@@ -29,7 +29,7 @@ export default function WorkAisle({ work }) {
         {work.map((item) => (
           <li key={item.id}>
             <Link href={`/portfolio?view=${item.id}`}>
-              <Image src={item.image} alt="" width={900} height={600} sizes="(min-width: 900px) 46vw, 84vw" />
+              <Image src={item.image} alt="" width={900} height={600} quality={90} sizes="(min-width: 900px) 35rem, 84vw" />
               <strong>{item.title || "Exhibition stall"}</strong>
               <span>{workTypes[item.type] || workTypes.other}</span>
             </Link>
