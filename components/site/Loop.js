@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { Pause, Play } from "lucide-react";
+import IconButton from "./IconButton";
 
 // A rendered 3D scene from public/loops. The still shows first and stays for people who prefer less motion.
 // `once` plays the scene a single time and holds its last frame.
@@ -34,14 +36,14 @@ export default function Loop({ name, once = false, priority = false }) {
 
   return (
     <div className="loop">
-      <Image src={`/loops/${name}.jpg`} alt="" fill priority={priority} sizes="(min-width: 900px) 100vw, 160vw" />
+      <Image src={`/loops/${name}.jpg`} alt="" fill priority={priority} quality={90} sizes="(min-width: 900px) max(100vw, 1620px), 170vw" />
       {allowed && (
         <video ref={video} className={ready || once ? "is-ready" : ""} muted playsInline loop={!once} preload={once ? "auto" : "metadata"} aria-hidden="true" tabIndex={-1} onPlaying={() => setReady(true)}>
           <source src={`/loops/${name}.webm`} type="video/webm" />
           <source src={`/loops/${name}.mp4`} type="video/mp4" />
         </video>
       )}
-      {allowed && !once && <button type="button" className="loop__toggle" onClick={() => setStopped(!stopped)}>{stopped ? "Play" : "Pause"}<span className="sr"> animation</span></button>}
+      {allowed && !once && <IconButton icon={stopped ? Play : Pause} label={stopped ? "Play animation" : "Pause animation"} className="loop__toggle" onClick={() => setStopped(!stopped)} />}
     </div>
   );
 }

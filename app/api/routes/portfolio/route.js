@@ -62,7 +62,7 @@ export async function POST(req) {
         }
 
         // Upload image to Firebase Storage (1500x1000 for portfolios)
-        const imageUrl = await UploadImage(file, 1500, 1000);
+        const imageUrl = await UploadImage(file, 2400, 1600);
         consoleManager.log("✅ Portfolio image uploaded:", imageUrl);
 
         // Save portfolio data in Firestore

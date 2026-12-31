@@ -4,6 +4,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import Motion from "./Motion";
 import CookieNote from "./CookieNote";
+import WhatsAppFloat from "./WhatsAppFloat";
 
 export default function SiteShell({ children }) {
   return (
@@ -15,6 +16,7 @@ export default function SiteShell({ children }) {
       <main id="main" tabIndex={-1}>{children}</main>
       <Footer />
       <CookieNote />
+      <WhatsAppFloat />
     </div>
   );
 }

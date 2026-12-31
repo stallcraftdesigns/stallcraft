@@ -66,7 +66,7 @@ export async function PUT(req, { params }) {
             if (!existingContent.image) {
                 console.warn("No old image URL found for replacement.");
             }
-            const imageUrl = await ReplaceImage(image, existingContent.image, 1920, 980);
+            const imageUrl = await ReplaceImage(image, existingContent.image, 2880, 1470);
             updateData.image = imageUrl;
         } else {
             updateData.image = existingContent.image; // Keep existing image

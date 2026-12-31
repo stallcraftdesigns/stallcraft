@@ -78,7 +78,7 @@ export default function BuildSequence() {
     <section ref={root} className="build" aria-labelledby="build-title">
       <div className="build__stage">
         <div className="build__view" aria-hidden="true">
-          {!ready && <Image src="/brand/stall-built.webp" alt="" fill sizes="(min-width: 900px) 65vw, 100vw" />}
+          {!ready && <Image src="/brand/stall-built.webp" alt="" fill quality={90} sizes="(min-width: 900px) 65vw, 140vw" />}
           <div ref={holder} className="build__canvas" />
         </div>
         <div className="wrap build__copy">

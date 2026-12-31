@@ -64,7 +64,7 @@ export async function POST(req) {
         }
 
         // Upload image to Firebase Storage
-        const imageUrl = await UploadImage(file, 1920, 980);
+        const imageUrl = await UploadImage(file, 2880, 1470);
 
         // Save home content in DB
         const newHomeContent = await HomeService.addHomeContent({
