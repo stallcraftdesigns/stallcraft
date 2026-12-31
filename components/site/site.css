@@ -90,7 +90,7 @@ address.with-icon span span { display: block; }
 .hero h1 span { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
 .hero h1 b { display: block; font-weight: inherit; }
 .hero__copy p { max-width: 25rem; margin: 1.6rem 0 2rem; font-size: 1.15rem; line-height: 1.5; font-weight: 500; }
-.hero__controls { position: absolute; right: calc(var(--edge) + 4.5rem); bottom: 1.5rem; z-index: 4; display: flex; align-items: center; background: #fff; padding: 0.15rem 0.6rem; }
+.hero__controls { position: absolute; right: 1rem; bottom: 6rem; z-index: 4; display: flex; align-items: center; background: #fff; padding: 0.15rem 0.6rem; }
 .hero__controls button { border: 0; background: none; cursor: pointer; }
 .hero__controls .icon-btn { width: 2.75rem; height: 2.75rem; }
 .hero__controls .dot { width: 1.75rem; height: 2.75rem; padding: 0; }
