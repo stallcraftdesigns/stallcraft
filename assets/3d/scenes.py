@@ -255,3 +255,44 @@ def scene_bgwhite(): relief('#fbfbfb','#ffffff',.72); light('AREA',(-22,14,13),(
 def scene_bggrey(): relief('#dfe2e3','#ffffff',.6); light('AREA',(-22,14,12),(0,0,1),6000,2); bgcam()
 def scene_bgorange(): relief('#f36823','#ffffff',.62); light('AREA',(-22,14,12),(0,0,1),5200,2); bgcam()
 def scene_bgink(): relief('#1a1d20','#ffffff',.2,.4,.5); light('AREA',(-22,14,10),(0,0,1),7500,2); light('AREA',(20,-12,5),(4,0,1),1500,2,'#ff6a1c'); bgcam()
+
+# Privacy policy: a key turns and the padlock closes
+def scene_lock():
+    world('#ffffff',.65); studio(mat('#dfe2e3',.7),30); o=mat(OR,.32,coat=.6); st_=mat('#d5d8da',.18,metal=1); ink=mat(INK,.4); w=mat('#fafafa',.4,coat=.3)
+    T=empty((0,0,0),rot=(0,0,math.radians(24))); cyl(3.6,.45,w,(0,0,.225),T,bev=.06); cyl(3.62,.06,o,(0,0,.47),T)
+    B=empty((0,0,.5),T); box((4.4,1.7,3.7),o,(0,0,1.85),B,bev=.32); box((4.44,1.74,.16),st_,(0,0,.75),B,bev=.05); box((4.44,1.74,.16),st_,(0,0,3.0),B,bev=.05)
+    cyl(.62,.14,st_,(0,-.9,1.95),B,(math.pi/2,0,0)); cyl(.17,.18,ink,(0,-.93,2.05),B,(math.pi/2,0,0)); box((.13,.18,.5),ink,(0,-.93,1.8),B,bev=.01)
+    S=empty((-1.3,0,3.6),B); cu=bpy.data.curves.new('s','CURVE'); cu.dimensions='3D'; cu.bevel_depth=.3; cu.bevel_resolution=10; pts=[(0,0,-1.2),(0,0,1.2)]+[(1.3-1.3*math.cos(a),0,1.2+1.3*math.sin(a)) for a in [math.pi*i/28 for i in range(1,28)]]+[(2.6,0,1.2),(2.6,0,-.1)]
+    s=cu.splines.new('POLY'); s.points.add(len(pts)-1); cu.use_fill_caps=True
+    for p,q in zip(s.points,pts): p.co=(*q,1)
+    q=bpy.data.objects.new('s',cu); col.objects.link(q); cu.materials.append(st_); q.parent=S; s.use_smooth=True
+    for x in (-1.3,1.3): cyl(.42,.1,ink,(x,0,3.7),B)
+    K=empty((0,-1.0,1.95),B); cyl(.11,1.5,st_,(0,-.7,0),K,(math.pi/2,0,0)); r=tube(.62,.2,.24,st_,(0,-1.45,0),K); r.rotation_euler=(0,math.pi/2,0); r.location=(-.1,-1.95,0)
+    light('AREA',(-9,-10,11),(0,0,3),1900,3); light('AREA',(9,-9,6),(0,0,3),500,6); light('AREA',(2,10,9),(0,0,4),700,4)
+    cam((0,-28,9),(0,0,3.7),51,(-.23,0))
+    def st(t):
+        c=ramp(t,.18,.34)*(1-ramp(t,.72,.88)); S.location.z=3.6+.95*(1-c); S.rotation_euler=(0,0,math.radians(-52)*(1-ramp(t,.08,.22)*(1-ramp(t,.82,.97))))
+        K.rotation_euler=(0,math.pi/2*(ramp(t,.4,.52)-ramp(t,.58,.7)),0); T.rotation_euler=(0,0,math.radians(24+5*math.sin(tau*t)))
+    return st
+
+# Terms: a rubber stamp presses "Agreed" onto one sheet after another
+def scene_stamp():
+    world('#ffffff',.65); studio(mat(OR,.7),30); pa=mat('#ffffff',.85); o=mat('#e2520c',.8); ink=mat(INK,.4); g=mat('#cfd3d5',.9); wd=wood(stretch=(9,9,1)); w=mat('#f4f5f5',.6); met=mat('#d5d8da',.2,metal=1)
+    T=empty((0,0,0),rot=(0,0,math.radians(20))); box((7.2,8.6,.3),w,(0,0,.15),T,bev=.06); box((2.2,.5,.3),met,(0,4.0,.45),T,bev=.1)
+    P=[]
+    for k in range(2):
+        p=empty((0,0,.33+k*.02),T); box((6.2,7.6,.02),pa,(0,0,0),p,bev=0)
+        for i,l in enumerate((3.2,5,4.7,5,4.2,0,5,4.8,3.6)):
+            if l: box((l,.13 if i else .3,.006),ink if i==0 else g,(-2.5+l/2,3.0-i*.42,.013),p,bev=0)
+        m=empty((.9,-2.05,.014),p,(0,0,math.radians(9))); text('Agreed',.86,o,(0,0,0),parent=m,depth=.004)
+        for a,b,c,d in ((0,.72,3.9,.09),(0,-.72,3.9,.09),(1.95,0,.09,1.53),(-1.95,0,.09,1.53)): box((c,d,.008),o,(a,b,0),m,bev=0)
+        P.append((p,m))
+    S=empty((0,0,0),T); box((4.2,1.8,.16),ink,(0,0,.08),S,bev=.03); box((4.3,1.9,.42),wd,(0,0,.37),S,bev=.08); cyl(.34,1.3,wd,(0,0,1.15),S,r2=.26); ball(.72,mat(WH,.25,coat=.8),(0,0,2.2),S)
+    light('AREA',(-9,-8,12),(0,0,0),1900,3); light('AREA',(9,-8,8),(0,0,0),450,7)
+    cam((0,-24,15.5),(0,0,1.3),49,(-.22,0))
+    def st(t):
+        d=ramp(t,.12,.26)*(1-ramp(t,.32,.5)); S.location=(.9+1.6*(1-d),-2.05+1.9*(1-d),.36+3.3*(1-d)); S.rotation_euler=(math.radians(-10)*(1-d),0,math.radians(9+16*(1-d)))
+        a,m=P[1]; m.scale=(1,1,1) if .29<t else (.001,)*3; k=ramp(t,.66,.86); a.location=(-11*k*0,16*k,.35+1.2*k); a.scale=(1,1,1) if k<.99 else (.001,)*3
+        P[0][1].scale=(.001,)*3
+        if k>=.99: a.location=(0,0,.35); a.scale=(1,1,1); m.scale=(.001,)*3
+    return st
