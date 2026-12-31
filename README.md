@@ -1,13 +1,13 @@
 # StallCraft - Modern Web Application
 
-A modern, responsive web application built with Next.js and Material-UI, featuring a dynamic admin panel, portfolio showcase, and integrated content management system.
+A modern, responsive web application built with Next.js, featuring a dynamic admin panel, portfolio showcase, and integrated content management system.
 
 ## Overview
 
 - **Public site** (`app/(site)`, `components/site`): plain CSS in `components/site/site.css`, GSAP and Lenis for motion,
   Three.js for the scroll-built stall on the home page. All motion respects "reduce motion".
 - **3D page scenes** (`public/loops`): short videos rendered from the scripts in `assets/3d`. See `docs/adr/002-rendered-3d-scenes.md`.
-- **Admin panel** (`app/admin`): Material UI.
+- **Admin panel** (`app/admin`): Tailwind and shadcn/ui.
 - **Data**: Firestore and Firebase Storage. Public pages read it on the server through `lib/content.js` and refresh
   at most every 60 seconds, so admin edits take up to a minute to appear.
 - **Contact details, menu and stall types**: `lib/site.js`.
@@ -26,14 +26,7 @@ A modern, responsive web application built with Next.js and Material-UI, featuri
    ```
 
 3. **Set up environment variables**:
-   Create a `.env` file in the root directory with the following variables:
-   ```env
-   # Firebase service account JSON on one line (needed for the build too)
-   FIREBASE_SERVICE_ACCOUNT={...}
-   FIREBASE_STORAGE_BUCKET=your_bucket
-   # Public address of the site, used for the sitemap and link previews
-   NEXT_PUBLIC_SITE_URL=https://example.com
-   ```
+   Copy `.env.example` to `.env` and fill it in. The build needs the Firebase values too.
 
 4. **Run the development server**:
    ```bash
@@ -51,6 +44,7 @@ stallcraft/
 ├── app/api/               # API routes and Firestore services
 ├── components/site/       # Public site components, styles and 3D scene
 ├── assets/3d/             # Blender scripts for the page scenes and backgrounds
+├── assets/cursors/        # Script that draws the mouse cursors (output in public/cursors)
 ├── lib/                   # Site details and server-side content loading
 ├── public/brand/          # Logo, photos and relief backgrounds
 ├── public/loops/          # Rendered 3D scenes (video and still)
@@ -73,11 +67,8 @@ The application can be deployed using Vercel or any other hosting platform that 
 
 ## 🔒 Security
 
-- JWT-based authentication
-- Secure API routes
-- Protected admin panel
-- Environment variable protection
-- Cookie consent management
+- Every admin API route needs a login. How it works and why: `docs/adr/011-admin-security.md`.
+- Passwords, new admins, logging everyone out: `docs/runbooks/admin-access.md`.
 
 ## 🧪 Testing
 

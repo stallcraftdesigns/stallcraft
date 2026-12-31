@@ -1,40 +1,38 @@
-const { db } = require("../config/firebase");
-const jwt = require("jsonwebtoken");
-const consoleManager = require("../utils/consoleManager");
+import { FieldValue } from "firebase-admin/firestore";
+import { db } from "../config/firebase";
+import consoleManager from "../utils/consoleManager";
+import { hashPassword, verifyPassword } from "../utils/password";
 
-const SECRET_KEY = "12"; // Change this to a proper secret key
+// Checked when the email is unknown, so that the reply takes as long as for a real account.
+let decoy;
 
-class AuthService {
-    static async loginUser(email, password) {
-        try {
-            consoleManager.log("🔍 Checking user:", email);
+/** Returns the user's id when the email and password match, otherwise null. */
+export async function checkLogin(email, password) {
+  const found = await db.collection("users").where("email", "==", email).limit(1).get();
+  const user = found.docs[0];
+  const { password: plain, passwordHash } = user?.data() ?? {};
 
-            // Fetch user from Firestore
-            const userSnapshot = await db.collection("users").where("email", "==", email).get();
+  // A plain `password` is an account from before hashing, or a new password typed in the Firebase
+  // console. It wins over an older hash and is replaced by a hash below.
+  if (typeof plain === "string" && plain) {
+    const hash = await hashPassword(plain);
+    if (!(await verifyPassword(password, hash))) return null;
+    await storeHash(user.ref, hash);
+    return user.id;
+  }
 
-            if (userSnapshot.empty) {
-                throw new Error("User not found. Please check your email.");
-            }
-
-            const userDoc = userSnapshot.docs[0];
-            const userData = userDoc.data();
-
-            // Simple password comparison (NOT recommended for production)
-            if (password !== userData.password) {
-                throw new Error("Incorrect password. Please try again.");
-            }
-
-            // Generate JWT token
-            const token = jwt.sign({ uid: userDoc.id, email: userData.email }, SECRET_KEY, { expiresIn: "7d" });
-
-            consoleManager.log("✅ User logged in successfully:", userDoc.id);
-            return { token, uid: userDoc.id, email: userData.email };
-
-        } catch (error) {
-            consoleManager.error("❌ Error logging in user:", error.message);
-            throw new Error("Login failed. Please check your credentials.");
-        }
-    }
+  decoy ??= hashPassword("no such account");
+  const matches = await verifyPassword(password, passwordHash ?? (await decoy));
+  return matches && passwordHash ? user.id : null;
 }
 
-module.exports = AuthService;
+async function storeHash(ref, hash) {
+  // A preview deployment can share the live database. The live site may still run the older code,
+  // which needs the plain password, so only production makes this change.
+  if (process.env.VERCEL_ENV === "preview") return;
+  try {
+    await ref.update({ passwordHash: hash, password: FieldValue.delete() });
+  } catch (error) {
+    consoleManager.error("Could not replace a plain password with its hash:", error); // the login itself is still valid
+  }
+}

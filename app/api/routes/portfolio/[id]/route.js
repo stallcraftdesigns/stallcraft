@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import PortfolioService from "../../../services/portfolioServices";
+import { errorResponse, withAdmin } from "../../../utils/http";
 import consoleManager from "../../../utils/consoleManager";
 import { ReplaceImage } from "../../../controller/imageController";
 
 // Get a single portfolio by ID (GET)
-export async function GET(req, { params }) {
+export const GET = withAdmin(async (req, { params }) => {
     try {
         const { id } = await params;
         const portfolio = await PortfolioService.getPortfolioById(id);
@@ -26,17 +27,12 @@ export async function GET(req, { params }) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in GET /api/portfolio/[id]:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("GET /portfolio/[id]", error);
     }
-}
+});
 
 // Update a portfolio by ID (PUT) - Handles image replacement
-export async function PUT(req, { params }) {
+export const PUT = withAdmin(async (req, { params }) => {
     try {
         const { id } = await params;
         const formData = await req.formData(); // Get form data
@@ -65,7 +61,7 @@ export async function PUT(req, { params }) {
         // If a new image is provided, replace the old one; otherwise, keep the existing one
         if (image) {
             if (!existingPortfolio.image) {
-                console.warn("No old image URL found for replacement.");
+                consoleManager.warn("No old image URL found for replacement.");
             }
             const imageUrl = await ReplaceImage(image, existingPortfolio.image, 2400, 1600);
             updateData.image = imageUrl;
@@ -85,17 +81,12 @@ export async function PUT(req, { params }) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in PUT /api/portfolio/[id]:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("PUT /portfolio/[id]", error);
     }
-}
+});
 
 // Delete a portfolio by ID (DELETE)
-export async function DELETE(req, { params }) {
+export const DELETE = withAdmin(async (req, { params }) => {
     try {
         const { id } = await params;
         if (!id) throw new Error("Portfolio ID is required");
@@ -126,11 +117,6 @@ export async function DELETE(req, { params }) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in DELETE /api/portfolio/[id]:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("DELETE /portfolio/[id]", error);
     }
-}
+});

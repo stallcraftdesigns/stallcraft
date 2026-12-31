@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import TestimonialService from "../../../services/testimonialServices";
+import { errorResponse, readJson, withAdmin } from "../../../utils/http";
 import consoleManager from "../../../utils/consoleManager";
 
 // Get a single testimonial by ID (GET)
-export async function GET(req, { params }) {
+export const GET = withAdmin(async (req, { params }) => {
     try {
         const { id } = await params;
         const testimonial = await TestimonialService.getTestimonialById(id);
@@ -25,17 +26,12 @@ export async function GET(req, { params }) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in GET /api/testimonials/[id]:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("GET /testimonials/[id]", error);
     }
-}
+});
 
 // Update a testimonial by ID (PUT)
-export async function PUT(req, { params }) {
+export const PUT = withAdmin(async (req, { params }) => {
     try {
         const { id } = await params; // No need for `await params`
 
@@ -47,7 +43,7 @@ export async function PUT(req, { params }) {
             }, { status: 400 });
         }
 
-        const { title, status, email, message } = await req.json(); // Correct way to parse body
+        const { title, status, email, message } = await readJson(req);
 
         let updateData = {};
 
@@ -74,7 +70,7 @@ export async function PUT(req, { params }) {
         }
 
         const updatedTestimonial = await TestimonialService.updateTestimonial(id, updateData);
-        console.log("Testimonial updated successfully:", id);
+        consoleManager.log("Testimonial updated successfully:", id);
 
         return NextResponse.json({
             statusCode: 200,
@@ -84,17 +80,12 @@ export async function PUT(req, { params }) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        console.error("Error in PUT /api/testimonials/[id]:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("PUT /testimonials/[id]", error);
     }
-}
+});
 
 // Delete a testimonial by ID (DELETE)
-export async function DELETE(req, { params }) {
+export const DELETE = withAdmin(async (req, { params }) => {
     try {
         const { id } = await params;
         if (!id) throw new Error("Testimonial ID is required");
@@ -118,11 +109,6 @@ export async function DELETE(req, { params }) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in DELETE /api/testimonials/[id]:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("DELETE /testimonials/[id]", error);
     }
-}
+});

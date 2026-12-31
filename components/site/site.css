@@ -473,3 +473,34 @@ address.with-icon span span { display: block; }
 @media (min-width: 900px) and (max-width: 1099px) {
   .footer__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.5fr) minmax(0, 1.4fr) minmax(0, 1.15fr); gap: 1.5rem; }
 }
+
+/* Mouse cursors, drawn by assets/cursors/build.mjs. The browser moves them itself, so they never lag.
+   Touch screens have none, and people who ask for more contrast keep their own. */
+@media (hover: hover) and (pointer: fine) and (prefers-contrast: no-preference) {
+  .site {
+    cursor: url("/cursors/arrow.png") 3 3, auto;
+    cursor: image-set(url("/cursors/arrow.png") 1x, url("/cursors/arrow@2x.png") 2x) 3 3, auto;
+  }
+  .site.site :is(a, button, summary, select, label:has([type="radio"], [type="checkbox"]), [type="radio"], [type="checkbox"], [type="color"]) {
+    cursor: url("/cursors/link.png") 3 3, pointer;
+    cursor: image-set(url("/cursors/link.png") 1x, url("/cursors/link@2x.png") 2x) 3 3, pointer;
+  }
+  .site.site :is(.gallery button, .gallery button *) {
+    cursor: url("/cursors/view.png") 32 32, zoom-in;
+    cursor: image-set(url("/cursors/view.png") 1x, url("/cursors/view@2x.png") 2x) 32 32, zoom-in;
+  }
+  .site.site [type="range"] {
+    cursor: url("/cursors/slide.png") 24 24, ew-resize;
+    cursor: image-set(url("/cursors/slide.png") 1x, url("/cursors/slide@2x.png") 2x) 24 24, ew-resize;
+  }
+  .site.site .viewer {
+    cursor: url("/cursors/close.png") 32 32, pointer;
+    cursor: image-set(url("/cursors/close.png") 1x, url("/cursors/close@2x.png") 2x) 32 32, pointer;
+  }
+  .site.site .viewer__body {
+    cursor: url("/cursors/arrow.png") 3 3, auto;
+    cursor: image-set(url("/cursors/arrow.png") 1x, url("/cursors/arrow@2x.png") 2x) 3 3, auto;
+  }
+  .site.site :is(textarea, input:not([type="range"], [type="radio"], [type="checkbox"], [type="color"])) { cursor: text; }
+  .site.site :disabled { cursor: wait; }
+}

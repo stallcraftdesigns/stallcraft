@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
 import TestimonialService from "../../services/testimonialServices";
+import { limit } from "../../services/rateLimitServices";
+import { errorResponse, isAdmin, readJson, withAdmin } from "../../utils/http";
+import { EMAIL, RequestError, text } from "../../utils/validate";
 import consoleManager from "../../utils/consoleManager";
 
 // Get all testimonials (GET)
-export async function GET(req) {
+export const GET = withAdmin(async (req) => {
     try {
         // Extract query parameters
         const { searchParams } = new URL(req.url);
@@ -28,51 +31,33 @@ export async function GET(req) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in GET /api/testimonials:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("GET /testimonials", error);
     }
-}
+});
 
-// Add a new testimonial (POST)
+// Add a new testimonial (POST). Open to visitors, whose words stay hidden until an admin shows them.
 export async function POST(req) {
     try {
-        const { name, email, message, status } = await req.json();
-
-        
-        if (!name || !message) {
-            return NextResponse.json({
-                statusCode: 400,
-                errorCode: "BAD_REQUEST",
-                errorMessage: "Name and message are required",
-            }, { status: 400 });
-        }
-
-        // Save testimonial in DB
-        const newTestimonial = await TestimonialService.addTestimonial({
-            name,
-            email,
-            message,
-            status,
-        });
-
+        const body = await readJson(req);
+        const admin = await isAdmin(req);
+        // Most likely an admin whose login ended: say so, rather than quietly save it as hidden.
+        if (!admin && body.status === "active") throw new RequestError("Your login has expired. Log in again to continue.", 401, "UNAUTHORIZED");
+        const testimonial = {
+            name: text(body.name, "Name", { max: 100 }),
+            email: text(body.email, "Email", { max: 200, required: !admin, pattern: EMAIL }),
+            message: text(body.message, "Message", { max: 2000 }),
+            status: body.status === "active" ? "active" : "inactive",
+        };
+        if (!admin) await limit(req, "testimonial", { max: 5, minutes: 60 });
+        const { id } = await TestimonialService.addTestimonial(testimonial);
         return NextResponse.json({
             statusCode: 201,
             message: "Testimonial added successfully",
-            data: newTestimonial,
+            data: { id },
             errorCode: "NO",
             errorMessage: "",
         }, { status: 201 });
-
     } catch (error) {
-        consoleManager.error("Error in POST /api/testimonials:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("POST /testimonials", error);
     }
 }

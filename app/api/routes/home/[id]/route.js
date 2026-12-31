@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import HomeService from "../../../services/homeServices";
+import { errorResponse, withAdmin } from "../../../utils/http";
 import consoleManager from "../../../utils/consoleManager";
 import { ReplaceImage } from "../../../controller/imageController";
 
 // Get a single home content by ID (GET)
-export async function GET(req, { params }) {
+export const GET = withAdmin(async (req, { params }) => {
     try {
         const { id } = await params;
         if (!id) throw new Error("Home content ID is required");
@@ -27,17 +28,12 @@ export async function GET(req, { params }) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in GET /api/home/[id]:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("GET /home/[id]", error);
     }
-}
+});
 
 // Update a home content by ID (PUT) - Handles image replacement
-export async function PUT(req, { params }) {
+export const PUT = withAdmin(async (req, { params }) => {
     try {
         const { id } = await params;
         if (!id) throw new Error("Home content ID is required");
@@ -64,7 +60,7 @@ export async function PUT(req, { params }) {
         // If a new image is provided, replace the old one; otherwise, keep the existing one
         if (image) {
             if (!existingContent.image) {
-                console.warn("No old image URL found for replacement.");
+                consoleManager.warn("No old image URL found for replacement.");
             }
             const imageUrl = await ReplaceImage(image, existingContent.image, 2880, 1470);
             updateData.image = imageUrl;
@@ -84,17 +80,12 @@ export async function PUT(req, { params }) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in PUT /api/home/[id]:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("PUT /home/[id]", error);
     }
-}
+});
 
 // Delete a home content by ID (DELETE)
-export async function DELETE(req, { params }) {
+export const DELETE = withAdmin(async (req, { params }) => {
     try {
         const { id } = await params;
         if (!id) throw new Error("Home content ID is required");
@@ -125,11 +116,6 @@ export async function DELETE(req, { params }) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in DELETE /api/home/[id]:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("DELETE /home/[id]", error);
     }
-}
+});

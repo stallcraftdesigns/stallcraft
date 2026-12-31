@@ -1,83 +1,50 @@
-const sharp = require("sharp");
-const { adminStorage } = require("../config/firebase");
+import { randomUUID } from "node:crypto";
+import sharp from "sharp";
+import { adminStorage } from "../config/firebase";
+import consoleManager from "../utils/consoleManager";
+import { RequestError } from "../utils/validate";
 
-const UploadImage = async (file, width, height) => {
+// What sharp calls a format, and what the stored file is called. SVG is left out: it can carry scripts.
+const FORMATS = { jpeg: "jpg", png: "png", webp: "webp", avif: "avif", heif: "avif" };
+
+export async function UploadImage(file, width, height) {
+  if (typeof file?.arrayBuffer !== "function") throw new RequestError("Choose an image file.");
+
+  let resized;
   try {
-    const arrayBuffer = await file.arrayBuffer(); // Convert Blob to ArrayBuffer
-    const buffer = Buffer.from(arrayBuffer); // Convert to Buffer
-
-    const bucket = adminStorage.bucket();
-    const filePath = `stall-craft/${Date.now()}_${file.name}`; // Generate unique file path
-    const firebaseFile = bucket.file(filePath);
-
-    // Convert width & height to numbers
-    const imgWidth = parseInt(width);
-    const imgHeight = parseInt(height);
-
-    // Resize image using sharp
-    const resizedBuffer = await sharp(buffer)
-      .resize(imgWidth, imgHeight, { fit: sharp.fit.cover })
-      .toBuffer();
-
-    const blobStream = firebaseFile.createWriteStream({
-      metadata: { contentType: file.type },
-    });
-
-    return new Promise((resolve, reject) => {
-      blobStream.on("error", reject);
-      blobStream.on("finish", async () => {
-        const [url] = await firebaseFile.getSignedUrl({ action: "read", expires: "03-09-2491" });
-        resolve(url);
-      });
-      blobStream.end(resizedBuffer);
-    });
-  } catch (error) {
-    throw new Error("Error uploading image: " + error.message);
+    const image = sharp(Buffer.from(await file.arrayBuffer()));
+    if (!FORMATS[(await image.metadata()).format]) throw new Error("unsupported format");
+    resized = await image.resize(width, height, { fit: "cover" }).toBuffer({ resolveWithObject: true });
+  } catch {
+    throw new RequestError("This image can't be used. Choose a JPG, PNG, WebP or AVIF file.");
   }
-};
 
-const ReplaceImage = async (file, oldImageUrl, width, height) => {
-  try {
-    const bucket = adminStorage.bucket();
+  // The name and type come from the checked image, never from what the browser sent.
+  const extension = FORMATS[resized.info.format];
+  const stored = adminStorage.bucket().file(`stall-craft/${Date.now()}_${randomUUID()}.${extension}`);
+  await stored.save(resized.data, { resumable: false, contentType: `image/${extension === "jpg" ? "jpeg" : extension}` });
+  const [url] = await stored.getSignedUrl({ action: "read", expires: "03-09-2491" });
+  return url;
+}
 
-    // Delete old image if exists
-    if (oldImageUrl) {
-      try {
-        console.log("Old Image URL:", oldImageUrl); // Debugging
+function storedPath(url) {
+  const { hostname, pathname } = new URL(url);
+  if (pathname.includes("/o/")) return decodeURIComponent(pathname.split("/o/")[1]);
+  if (hostname === "storage.googleapis.com") return decodeURIComponent(pathname.split("/").slice(2).join("/"));
+  throw new Error("Unknown image address");
+}
 
-        let oldFilePath;
-        if (oldImageUrl.includes("/o/")) {
-          // Handle public URL format
-          oldFilePath = oldImageUrl.split("/o/")[1].split("?")[0];
-        } else if (oldImageUrl.includes("storage.googleapis.com")) {
-          // Handle signed URL format
-          const urlParts = oldImageUrl.split("storage.googleapis.com/")[1].split("?")[0];
-          // Remove the bucket name from the file path
-          oldFilePath = urlParts.split("/").slice(1).join("/");
-        } else {
-          throw new Error("Invalid old image URL format");
-        }
+const removeImage = (url) => adminStorage.bucket().file(storedPath(url)).delete({ ignoreNotFound: true });
 
-        const decodedOldFilePath = decodeURIComponent(oldFilePath);
-        
-        // Delete the old image
-        await bucket.file(decodedOldFilePath).delete();
-        console.log("Old image deleted:", decodedOldFilePath);
-      } catch (deleteError) {
-        console.warn("Failed to delete old image:", deleteError.message);
-        throw new Error("Failed to delete old image: " + deleteError.message);
-      }
-    }
-
-    // Upload new image if provided
-    if (file) {
-      return await UploadImage(file, width, height);
-    } else {
-      return null; // Return null if no new image is provided
-    }
-  } catch (error) {
-    throw new Error("Error replacing image: " + error.message);
+/** Saves the new image first and only then removes the old one, so a failed upload loses nothing. */
+export async function ReplaceImage(file, oldImageUrl, width, height) {
+  if (!file) {
+    if (oldImageUrl) await removeImage(oldImageUrl);
+    return null;
   }
-};
-
-module.exports = { UploadImage, ReplaceImage };
+  const url = await UploadImage(file, width, height);
+  if (oldImageUrl) {
+    await removeImage(oldImageUrl).catch((error) => consoleManager.warn("Old image was not removed:", error.message));
+  }
+  return url;
+}

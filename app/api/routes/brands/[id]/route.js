@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import BrandsService from "../../../services/brandServices";
+import { errorResponse, withAdmin } from "../../../utils/http";
 import consoleManager from "../../../utils/consoleManager";
 import { ReplaceImage } from "../../../controller/imageController";
 
 // Get a single brand by ID (GET)
-export async function GET(req, { params }) {
+export const GET = withAdmin(async (req, { params }) => {
     try {
         const { id } = await params;
         const brand = await BrandsService.getBrandById(id);
@@ -26,17 +27,12 @@ export async function GET(req, { params }) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in GET /api/brands/[id]:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("GET /brands/[id]", error);
     }
-}
+});
 
 // Update a brand by ID (PUT) - Handles image replacement
-export async function PUT(req, { params }) {
+export const PUT = withAdmin(async (req, { params }) => {
     try {
       const { id } = await params;
       const formData = await req.formData(); // Get form data
@@ -63,7 +59,7 @@ export async function PUT(req, { params }) {
       // If a new image is provided, replace the old one; otherwise, keep the existing one
       if (image) {
         if (!existingBrand.image) {
-          console.warn("No old image URL found for replacement.");
+          consoleManager.warn("No old image URL found for replacement.");
         }
         const imageUrl = await ReplaceImage(image, existingBrand.image, 500, 300);
         updateData.image = imageUrl;
@@ -83,17 +79,12 @@ export async function PUT(req, { params }) {
         errorMessage: "",
       }, { status: 200 });
     } catch (error) {
-      consoleManager.error("Error in PUT /api/brands/[id]:", error);
-      return NextResponse.json({
-        statusCode: 500,
-        errorCode: "INTERNAL_ERROR",
-        errorMessage: error.message || "Internal Server Error",
-      }, { status: 500 });
+      return errorResponse("PUT /brands/[id]", error);
     }
-  }
+});
 
 // Delete a brand by ID (DELETE)
-export async function DELETE(req, { params }) {
+export const DELETE = withAdmin(async (req, { params }) => {
     try {
         const { id } = await params;
         if (!id) throw new Error("Brand ID is required");
@@ -124,11 +115,6 @@ export async function DELETE(req, { params }) {
             errorMessage: "",
         }, { status: 200 });
     } catch (error) {
-        consoleManager.error("Error in DELETE /api/brands/[id]:", error);
-        return NextResponse.json({
-            statusCode: 500,
-            errorCode: "INTERNAL_ERROR",
-            errorMessage: error.message || "Internal Server Error",
-        }, { status: 500 });
+        return errorResponse("DELETE /brands/[id]", error);
     }
-}
+});
