@@ -2,38 +2,15 @@
 
 A modern, responsive web application built with Next.js and Material-UI, featuring a dynamic admin panel, portfolio showcase, and integrated content management system.
 
-## 🚀 Features
+## Overview
 
-- **Modern UI/UX**: Built with Material-UI v6 for a sleek, responsive design
-- **Dynamic Content Management**: Firebase-powered backend for real-time updates
-- **Admin Dashboard**: Secure admin panel for content management
-- **Image Optimization**: Next.js Image component for optimal performance
-- **Interactive Components**: 
-  - Dynamic carousels with Swiper.js
-  - Animated counters
-  - Responsive navigation
-  - Cookie consent management
-- **SEO Optimized**: Built-in SEO best practices with Next.js
-- **Performance Focused**: Optimized loading and rendering strategies
-
-## 🛠️ Tech Stack
-
-- **Frontend**:
-  - Next.js 15.1.7
-  - React 19.0.0
-  - Material-UI v6
-  - Framer Motion for animations
-  - Swiper.js for carousels
-
-- **Backend**:
-  - Firebase/Firebase Admin
-  - Next.js API Routes
-  - JWT Authentication
-
-- **Development Tools**:
-  - ESLint for code quality
-  - Sharp for image optimization
-  - Environment variable management
+- **Public site** (`app/(site)`, `components/site`): plain CSS in `components/site/site.css`, GSAP and Lenis for motion,
+  Three.js for the scroll-built stall on the home page. All motion respects "reduce motion".
+- **3D page scenes** (`public/loops`): short videos rendered from the scripts in `assets/3d`. See `docs/adr/002-rendered-3d-scenes.md`.
+- **Admin panel** (`app/admin`): Material UI.
+- **Data**: Firestore and Firebase Storage. Public pages read it on the server through `lib/content.js` and refresh
+  at most every 60 seconds, so admin edits take up to a minute to appear.
+- **Contact details, menu and stall types**: `lib/site.js`.
 
 ## 📦 Installation
 
@@ -51,17 +28,11 @@ A modern, responsive web application built with Next.js and Material-UI, featuri
 3. **Set up environment variables**:
    Create a `.env` file in the root directory with the following variables:
    ```env
-   # Firebase Configuration
-   FIREBASE_API_KEY=your_api_key
-   FIREBASE_AUTH_DOMAIN=your_auth_domain
-   FIREBASE_PROJECT_ID=your_project_id
-   FIREBASE_STORAGE_BUCKET=your_storage_bucket
-   FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-   FIREBASE_APP_ID=your_app_id
-
-   # Other Configuration
-   NEXT_PUBLIC_API_URL=your_api_url
-   JWT_SECRET=your_jwt_secret
+   # Firebase service account JSON on one line (needed for the build too)
+   FIREBASE_SERVICE_ACCOUNT={...}
+   FIREBASE_STORAGE_BUCKET=your_bucket
+   # Public address of the site, used for the sitemap and link previews
+   NEXT_PUBLIC_SITE_URL=https://example.com
    ```
 
 4. **Run the development server**:
@@ -75,15 +46,14 @@ A modern, responsive web application built with Next.js and Material-UI, featuri
 
 ```
 stallcraft/
-├── app/                    # Next.js app directory
-│   ├── admin/             # Admin panel components
-│   ├── api/               # API routes
-│   ├── home/              # Home page components
-│   ├── services/          # Services section
-│   ├── portfolio/         # Portfolio section
-│   └── contact/           # Contact components
-├── public/                # Static assets
-├── layout/                # Layout components
+├── app/(site)/            # Public pages
+├── app/admin/             # Admin panel
+├── app/api/               # API routes and Firestore services
+├── components/site/       # Public site components, styles and 3D scene
+├── assets/3d/             # Blender scripts for the page scenes and backgrounds
+├── lib/                   # Site details and server-side content loading
+├── public/brand/          # Logo, photos and relief backgrounds
+├── public/loops/          # Rendered 3D scenes (video and still)
 └── middleware.js         # Next.js middleware
 ```
 

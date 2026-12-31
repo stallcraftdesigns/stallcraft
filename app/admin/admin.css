@@ -1,0 +1,165 @@
+/*
+ * Styles for the admin panel only.
+ *
+ * Next.js keeps a layout's stylesheet in the page after client-side navigation,
+ * so nothing in here may match an element outside the admin. Tailwind's own
+ * preflight is therefore not imported: the reset below is limited to .sc-admin,
+ * and every utility is compiled as `.sc-admin .name`. Pop-ups are portalled into
+ * the admin root (see components/admin/portal.jsx) so they are covered as well.
+ */
+@import "tailwindcss/theme.css" theme(inline);
+
+@source "../../components/admin";
+@source "../../components/ui";
+@source "./";
+
+@theme inline {
+  --color-orange: #f36823;
+  --color-orange-hover: #ff7d3c;
+  --color-orange-deep: #b8430a;
+  --color-ink: #07080a;
+  --color-carpet: #3c4043;
+  --color-muted: #50565a;
+  --color-hall: #dfe2e3;
+  --color-hall-light: #f1f3f3;
+  --color-line: #cbd0d2;
+  --color-field: #7d8488;
+  --color-danger: #b3261e;
+  --color-danger-light: #fbeae8;
+  --color-live: #17693f;
+
+  --radius-sweep: 0 1.55rem 1.55rem 0;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+
+  --animate-sc-spin: sc-spin 0.8s linear infinite;
+  --animate-sc-pulse: sc-pulse 1.6s ease-in-out infinite;
+  --animate-sc-fade: sc-fade 0.15s ease-out;
+  --animate-sc-from-right: sc-from-right 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-sc-from-left: sc-from-left 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes sc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sc-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes sc-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sc-from-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes sc-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+/* The reset. :where() keeps it at zero specificity, so utilities always win. */
+:where(.sc-admin, .sc-admin *, .sc-admin *::before, .sc-admin *::after) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+:where(.sc-admin) :where(h1, h2, h3, h4) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+:where(.sc-admin) :where(a) {
+  color: inherit;
+  text-decoration: inherit;
+}
+:where(.sc-admin) :where(ol, ul) {
+  list-style: none;
+}
+:where(.sc-admin) :where(img, svg, picture) {
+  display: block;
+  vertical-align: middle;
+}
+:where(.sc-admin) :where(img) {
+  max-width: 100%;
+  height: auto;
+}
+:where(.sc-admin) :where(button, input, select, textarea) {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background-color: transparent;
+  border-radius: 0;
+  opacity: 1;
+}
+:where(.sc-admin) :where(button, [role="button"], label[for]) {
+  cursor: pointer;
+}
+:where(.sc-admin) :where(:disabled) {
+  cursor: not-allowed;
+}
+:where(.sc-admin) :where(textarea) {
+  resize: vertical;
+}
+:where(.sc-admin) :where(table) {
+  border-collapse: collapse;
+  text-indent: 0;
+}
+:where(.sc-admin) :where([hidden]) {
+  display: none;
+}
+.sc-admin ::placeholder {
+  color: #656b6f;
+  opacity: 1;
+}
+
+/* The browser's own page margin; matches only while the admin is on the page. */
+body:has(.sc-admin) {
+  margin: 0;
+}
+
+.sc-admin {
+  min-height: 100dvh;
+  background: #fff;
+  color: #07080a;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+.sc-admin .heading {
+  font-stretch: 118%;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.sc-admin :focus-visible {
+  outline: 2px solid #07080a;
+  outline-offset: 2px;
+}
+
+.sc-admin {
+  @tailwind utilities source(none);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-admin *,
+  .sc-admin *::before,
+  .sc-admin *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
