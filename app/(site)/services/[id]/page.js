@@ -24,7 +24,7 @@ export default async function ServicePage({ params }) {
 
   return (
     <>
-      <PageHead title={service.title} art="deck" tone="hall">{service.summary}</PageHead>
+      <PageHead title={service.title} scene="ring" dark>{service.summary}</PageHead>
       <article className="wrap detail">
         {service.image && <div data-sweep><Image src={service.image} alt={service.title} width={1500} height={1000} priority sizes="(min-width: 900px) 60vw, 100vw" /></div>}
         <div className="prose">

@@ -91,31 +91,20 @@ html { scroll-padding-top: 6rem; }
   .hero h1 span:nth-child(1) b { animation-delay: 0.55s; }
   .hero h1 span:nth-child(2) b { animation-delay: 0.65s; }
   .hero h1 span:nth-child(3) b { animation-delay: 0.75s; }
-  .art .lift { animation: settle 1.5s 0.15s var(--out) backwards; }
-  .art .lift--1 { --from: 4.4rem; }
-  .art .lift--2 { --from: 10rem; }
-  .art .lift--3 { --from: 14rem; }
-  .art .swing { animation: swing 5s ease-in-out infinite alternate; }
-  .art .bob { animation: bob 4s ease-in-out infinite alternate; }
-  .art .pencil { animation: scribble 3.2s ease-in-out infinite alternate; }
 
   .quotes figure { animation: uncover 0.7s var(--out); }
 }
 @keyframes sweep { from { transform: translateX(-70%); } }
-@keyframes settle { from { transform: translateY(var(--from)); } }
-@keyframes swing { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
-@keyframes bob { to { transform: translateY(-0.7rem); } }
-@keyframes scribble { from { translate: 0 0; } to { translate: 122px 61px; } }
 @keyframes rise { from { transform: translateY(110%); } }
 @keyframes uncover { from { clip-path: ellipse(0% 120% at 0% 50%); } to { clip-path: ellipse(160% 170% at 0% 50%); } }
 
-/* Backgrounds: an exhibition hall drawn from above, seen behind the content */
-.hall { position: fixed; z-index: -1; inset: 0 0 -75rem; background: #fff url("/brand/hall-plan.svg") 50% 0 / 100rem 75rem; }
-.quotes { padding-block: var(--gap); background: var(--ink) url("/brand/hall-plan-ink.svg") 80% var(--drift, 0) / 100rem auto; color: #fff; }
+/* Backgrounds: layered relief cut to the logo's sweep, rendered in 3D (assets/3d) */
+.hall { position: fixed; z-index: -1; inset: 0 0 auto; height: 116lvh; background: #f4f5f5 url("/brand/relief-white.webp") 50% 50% / cover; }
+.quotes { padding-block: var(--gap); background: var(--ink) url("/brand/relief-ink.webp") 50% 50% / cover; color: #fff; }
 .quotes .btn--line { border-color: #fff; }
 .quotes .btn--line:hover { background: #fff; color: var(--ink); }
 .quotes :focus-visible { outline-color: #fff; box-shadow: none; }
-.planner { background: var(--orange) url("/brand/hall-plan-orange.svg") 20% var(--drift, 0) / 100rem auto; }
+.planner { background: var(--orange) url("/brand/relief-orange.webp") 50% 50% / cover; }
 
 /* Carpet */
 .carpet { position: relative; overflow: hidden; background: #fff; }
@@ -166,7 +155,7 @@ html { scroll-padding-top: 6rem; }
 
 /* Build sequence */
 .build { background: var(--hall); }
-.build__stage { background: url("/brand/hall-plan-grey.svg") 60% 40% / 110rem auto; }
+.build__stage { background: url("/brand/relief-grey.webp") 50% 50% / cover; }
 .build__stage { position: relative; }
 .build__view { position: relative; aspect-ratio: 4 / 3; }
 .build__view > img { object-fit: cover; }
@@ -246,14 +235,8 @@ html { scroll-padding-top: 6rem; }
 
 /* Closing and footer */
 .closing { position: relative; overflow: hidden; background: var(--ink); color: #fff; padding-block: var(--gap); }
-.closing .doors { position: absolute; right: 0; bottom: 0; width: 56%; height: 100%; }
-.doors text { font-stretch: 112%; }
-.door--left { transform-origin: 150px 0; transform: scaleX(0.13); }
-.door--right { transform-origin: 710px 0; transform: scaleX(0.13); }
-.doors__light { transform-origin: 430px 0; }
-.closing .wrap { position: relative; }
-.closing h2 { max-width: 40vw; font-size: clamp(2.6rem, 5.4vw, 5.4rem); overflow-wrap: anywhere; }
-.closing p { max-width: min(30rem, 36vw); margin: 1.5rem 0 2rem; font-size: 1.15rem; }
+.closing h2 { font-size: clamp(2.6rem, 5.4vw, 5.4rem); overflow-wrap: anywhere; }
+.closing p { max-width: 30rem; margin: 1.5rem 0 2rem; font-size: 1.15rem; }
 .closing .btn--line { border-color: #fff; background: var(--ink); }
 .closing .btn--line:hover { background: #fff; color: var(--ink); }
 .closing :focus-visible { outline-color: #fff; box-shadow: none; }
@@ -267,14 +250,27 @@ html { scroll-padding-top: 6rem; }
 .footer__legal span { margin-right: auto; }
 
 /* Inner pages */
-.pagehead { position: relative; overflow: hidden; margin-bottom: clamp(3rem, 6vw, 5.5rem); padding-block: clamp(3rem, 6vw, 5rem); background: var(--hall) url("/brand/hall-plan-grey.svg") 60% 40% / 110rem auto; }
-.pagehead--orange { background: var(--orange) url("/brand/hall-plan-orange.svg") 20% 0 / 110rem auto; }
-.pagehead--ink { background: var(--ink) url("/brand/hall-plan-ink.svg") 80% 0 / 110rem auto; color: #fff; }
-.pagehead.has-art { padding-block: 0; }
-.pagehead.has-art .wrap { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 2rem; }
-.pagehead h1 { font-size: clamp(2.75rem, 5.6vw, 5.4rem); }
-.pagehead .art { display: block; width: 100%; max-height: 40rem; overflow: visible; }
+.pagehead { position: relative; margin-bottom: clamp(3rem, 6vw, 5.5rem); padding-block: clamp(3rem, 6vw, 5rem); background: var(--hall) url("/brand/relief-grey.webp") 50% 50% / cover; }
+.pagehead h1 { font-size: clamp(2.75rem, 5.2vw, 5.2rem); }
 .pagehead p { max-width: 36rem; margin-top: 1.4rem; font-size: 1.2rem; line-height: 1.5; }
+
+/* Stage: copy on the left, a rendered 3D scene filling the band behind it */
+.stage { position: relative; display: grid; align-items: center; overflow: hidden; min-height: min(47.5vw, 48rem); padding-block: 3rem; background: none; }
+.stage > .wrap { position: relative; pointer-events: none; }
+.stage > .wrap > * { max-width: 41%; pointer-events: auto; }
+.stage.is-dark { background: #050607; color: #fff; }
+.loop { position: absolute; inset: 0; }
+.loop img, .loop video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+.loop video { opacity: 0; }
+.loop video.is-ready { opacity: 1; }
+.loop__toggle { position: absolute; z-index: 2; right: var(--edge); bottom: 1.25rem; min-height: 2.75rem; padding: 0.4rem 1rem; border: 2px solid; background: #fff; color: var(--ink); font-weight: 600; cursor: pointer; }
+.pagehead.stage > .wrap > p { max-width: min(36rem, 34%); }
+.stage.is-dark .loop__toggle { background: var(--ink); color: #fff; }
+.stage.is-dark :focus-visible { outline-color: #fff; box-shadow: none; }
+.proof h2 { font-size: clamp(2.2rem, 4.2vw, 4rem); }
+.proof p { margin: 1.25rem 0 2rem; font-size: 1.1rem; }
+.proof .wrap > p { max-width: min(31rem, 41%); }
+.proof .wrap > img { width: min(22rem, 36%); height: auto; border-radius: 0 50% 0 0 / 0 60% 0 0; }
 .empty { padding-block: 1rem 4rem; font-size: 1.2rem; }
 .rows { display: grid; gap: clamp(3.5rem, 8vw, 7rem); padding-bottom: var(--gap); }
 .row { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(1.5rem, 5vw, 5rem); align-items: end; }
@@ -371,13 +367,12 @@ html { scroll-padding-top: 6rem; }
   .gallery { grid-template-columns: 1fr; }
   .gallery li, .gallery li:nth-child(5n + 1) { grid-column: auto; }
   .gallery li:nth-child(5n + 1) img { aspect-ratio: 3 / 2; }
-  .pagehead.has-art .wrap { grid-template-columns: 1fr; gap: 0; padding-top: 2.5rem; }
+  .stage { align-items: start; min-height: 0; padding-block: 2.5rem 84vw; }
+  .stage > .wrap > *, .pagehead.stage > .wrap > p, .proof .wrap > p { max-width: none; }
+  .loop { inset: auto 0 0; height: 80vw; }
   .pagehead h1 { font-size: clamp(2.5rem, 11vw, 4.5rem); }
-  .closing { padding-top: 80vw; }
-  .closing .doors { inset: 0 0 auto; width: 100%; height: auto; }
-  .closing h2, .closing p { max-width: none; }
   .brandbar fieldset { margin-top: 0.8rem; }
-  .pagehead .art { overflow: hidden; }
+  .proof .wrap > img { width: 15rem; }
   .brands ul { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
   .planner__plan { border-bottom-right-radius: 5rem; }
   .crowd .wrap { justify-content: start; min-height: 58rem; padding-block: 3rem; }

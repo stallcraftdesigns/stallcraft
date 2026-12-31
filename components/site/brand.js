@@ -5,7 +5,8 @@ import { useSyncExternalStore } from "react";
 // The brand a visitor types is shared by every drawing on the site and by the quote form.
 // It stays in this browser tab until they send an enquiry.
 const KEY = "stall-brand";
-export const PLACEHOLDER = "Stop here";
+// Shown on the drawings until the visitor types a name: a client whose stall we built.
+export const PLACEHOLDER = "McCormick";
 export const blank = { name: "", color: "#f36823" };
 const listeners = new Set();
 let current = null;

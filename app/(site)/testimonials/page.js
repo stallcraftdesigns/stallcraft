@@ -9,7 +9,7 @@ export default async function TestimonialsPage() {
   const quotes = await getTestimonials();
   return (
     <>
-      <PageHead title="What clients say" art="voices" tone="orange">Feedback from exhibitors we have built for.</PageHead>
+      <PageHead title="What clients say" scene="badges">Feedback from exhibitors we have built for.</PageHead>
       {quotes.length > 0 && (
         <ul className="wrap voices">
           {quotes.map((quote) => (

@@ -16,7 +16,7 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <PageHead title="Services" art="kit" tone="orange">
+      <PageHead title="Services" scene="fan">
         Custom stalls, country pavilions, mezzanine stands, and interior and exterior design. We draw it, fabricate it and install it.
       </PageHead>
       <div className="wrap rows">

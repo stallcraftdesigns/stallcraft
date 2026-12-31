@@ -7,7 +7,7 @@ Visitors can type their brand and pick a colour, and every stall drawing and the
 
 - GSAP and Lenis for scroll motion, Three.js only for the scroll-built stall, and it loads when that section is near.
 - The hall scene is a 2D canvas (`crowdScene.js`). It stops when it is off screen.
-- Page drawings are server-rendered SVG (`isoKit.js`, `PageArt.js`), so they add no client JavaScript.
+- Page headers were first drawn as isometric SVG. They are now rendered 3D scenes, see [002](002-rendered-3d-scenes.md).
 
 **Options considered.** Stock illustration and video: not unique and heavier. MUI on public pages: larger download and a generic look.
 

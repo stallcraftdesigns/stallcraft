@@ -6,6 +6,7 @@ A modern, responsive web application built with Next.js and Material-UI, featuri
 
 - **Public site** (`app/(site)`, `components/site`): plain CSS in `components/site/site.css`, GSAP and Lenis for motion,
   Three.js for the scroll-built stall on the home page. All motion respects "reduce motion".
+- **3D page scenes** (`public/loops`): short videos rendered from the scripts in `assets/3d`. See `docs/adr/002-rendered-3d-scenes.md`.
 - **Admin panel** (`app/admin`): Material UI.
 - **Data**: Firestore and Firebase Storage. Public pages read it on the server through `lib/content.js` and refresh
   at most every 60 seconds, so admin edits take up to a minute to appear.
@@ -49,8 +50,10 @@ stallcraft/
 ├── app/admin/             # Admin panel
 ├── app/api/               # API routes and Firestore services
 ├── components/site/       # Public site components, styles and 3D scene
+├── assets/3d/             # Blender scripts for the page scenes and backgrounds
 ├── lib/                   # Site details and server-side content loading
-├── public/brand/          # Logo and photos
+├── public/brand/          # Logo, photos and relief backgrounds
+├── public/loops/          # Rendered 3D scenes (video and still)
 └── middleware.js         # Next.js middleware
 ```
 

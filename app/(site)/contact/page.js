@@ -7,7 +7,7 @@ export const metadata = { title: "Contact", description: "Ask StallCraft Designs
 export default function ContactPage() {
   return (
     <>
-      <PageHead title="Get a quote" art="draft" tone="hall">Tell us the plot and the show. The more you know, the closer our first price will be.</PageHead>
+      <PageHead title="Get a quote" scene="paper">Tell us the plot and the show. The more you know, the closer our first price will be.</PageHead>
       <section className="wrap split section--flush">
         <div className="reach">
           <h2>Rather talk?</h2>

@@ -6,7 +6,7 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { gsap, ScrollTrigger } from "./gsap";
 
-// Smooth scrolling, photos that uncover behind a curved edge, and the drifting hall plan.
+// Smooth scrolling, photos that uncover behind a curved edge, and the slow drift of the background.
 export default function Motion() {
   const pathname = usePathname();
 
@@ -43,22 +43,8 @@ export default function Motion() {
         );
       });
 
-      // The hall plan drifts slower than the page, like a floor seen from above.
-      // One tile is 75rem tall, so the shift wraps there without a jump.
-      const hall = document.querySelector(".hall");
-      const tile = 75 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-      ScrollTrigger.create({
-        start: 0,
-        end: "max",
-        onUpdate: (self) => { hall.style.transform = `translate3d(0, ${-((self.scroll() * 0.7) % tile)}px, 0)`; },
-      });
-      gsap.utils.toArray(".planner, .quotes").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { "--drift": "-60px" },
-          { "--drift": "120px", ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
-        );
-      });
+      // The background moves far slower than the page, so the content reads as sitting in front of it.
+      gsap.fromTo(".hall", { yPercent: 0 }, { yPercent: -12, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: true } });
     });
     return () => media.revert();
   }, [pathname]);

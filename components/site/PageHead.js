@@ -1,15 +1,13 @@
-import PageArt from "./PageArt";
+import Loop from "./Loop";
 
-// Each page gets its own drawing and its own floor colour.
-export default function PageHead({ title, art, tone = "hall", children }) {
+// Each page opens on its own rendered 3D scene. `dark` is for scenes lit at night.
+export default function PageHead({ title, scene, dark = false, children }) {
   return (
-    <div className={`pagehead pagehead--${tone} ${art ? "has-art" : ""}`}>
+    <div className={`pagehead ${scene ? "stage" : ""} ${dark ? "is-dark" : ""}`}>
+      {scene && <Loop name={scene} priority />}
       <div className="wrap">
-        <div>
-          <h1>{title}</h1>
-          {children && <p>{children}</p>}
-        </div>
-        {art && <PageArt name={art} />}
+        <h1>{title}</h1>
+        {children && <p>{children}</p>}
       </div>
     </div>
   );

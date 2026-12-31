@@ -5,6 +5,7 @@ import BuildSequence from "@/components/site/BuildSequence";
 import ServiceIndex from "@/components/site/ServiceIndex";
 import WorkAisle from "@/components/site/WorkAisle";
 import Planner from "@/components/site/Planner";
+import Proof from "@/components/site/Proof";
 import Quotes from "@/components/site/Quotes";
 import Brands from "@/components/site/Brands";
 import Faq from "@/components/site/Faq";
@@ -22,6 +23,7 @@ export default async function Home() {
       <Crowd />
       <BuildSequence />
       <Carpet />
+      <Proof />
       <WorkAisle work={work.slice(0, 7)} />
       <ServiceIndex services={services} />
       <Planner />

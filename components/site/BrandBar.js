@@ -19,7 +19,7 @@ export default function BrandBar({ label = "Put your name on it" }) {
   return (
     <div className="brandbar">
       <label htmlFor={id}>{label}</label>
-      <input id={id} type="text" value={brand.name} maxLength={18} placeholder="Your brand" autoComplete="organization" spellCheck={false} onChange={(event) => setBrand({ name: event.target.value })} />
+      <input id={id} type="text" value={brand.name} maxLength={18} placeholder="McCormick" autoComplete="organization" spellCheck={false} onChange={(event) => setBrand({ name: event.target.value })} />
       <fieldset>
         <legend className="sr">Brand colour</legend>
         {swatches.map(([color, name]) => (
