@@ -55,7 +55,7 @@ export default function BuildSequence() {
           scene.setProgress(state.progress);
           contextSafe(() => setReady(true))();
         } catch (error) {
-          console.error("3D stall unavailable, showing the photo instead:", error);
+          console.error("3D stall unavailable, showing the still instead:", error);
         }
       }, { rootMargin: "1200px" });
       observer.observe(root.current);
@@ -78,7 +78,7 @@ export default function BuildSequence() {
     <section ref={root} className="build" aria-labelledby="build-title">
       <div className="build__stage">
         <div className="build__view" aria-hidden="true">
-          {!ready && <Image src="/brand/stall-mccormick.jpg" alt="" fill sizes="(min-width: 900px) 65vw, 100vw" />}
+          {!ready && <Image src="/brand/stall-built.webp" alt="" fill sizes="(min-width: 900px) 65vw, 100vw" />}
           <div ref={holder} className="build__canvas" />
         </div>
         <div className="wrap build__copy">
